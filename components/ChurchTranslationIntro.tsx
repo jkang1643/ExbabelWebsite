@@ -1,5 +1,6 @@
 "use client";
 
+import LanguageClaim from "@/components/LanguageClaim";
 import React, { useRef, useState, useCallback, useEffect } from 'react';
 import { Captions, FileText, Languages, ListChecks, Phone, Radio, ScanFace, Video } from 'lucide-react';
 import { motion, type MotionProps } from 'framer-motion';
@@ -99,7 +100,7 @@ export default function ChurchTranslationIntro() {
           </h2>
           
           <p className="mx-auto mb-9 max-w-[71ch] text-base leading-relaxed text-slate-600 md:text-lg">
-            Welcome more people into every live gathering. With unlimited simultaneous languages for live translation, everyone can follow the same session in their preferred supported language. Keep the message going with transcripts and summaries.
+            Welcome more people into every live gathering. With <LanguageClaim>unlimited simultaneous languages</LanguageClaim> for live translation, everyone can follow the same session in their preferred supported language. Keep the message going with transcripts and summaries.
           </p>
         </motion.div>
 

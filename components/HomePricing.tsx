@@ -1,5 +1,6 @@
 "use client";
 
+import LanguageClaim from "@/components/LanguageClaim";
 import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import styles from "./Pricing.module.css";
@@ -95,7 +96,7 @@ export default function HomePricing() {
                       </p>
                     </div>
 
-                    <p className="mb-4 text-center text-sm font-semibold text-[#234fdb]">Unlimited simultaneous languages</p>
+                    <p className="mb-4 text-center text-sm font-semibold text-[#234fdb]"><LanguageClaim>Unlimited simultaneous languages</LanguageClaim></p>
 
                     {/* Divider */}
                     <div className="w-full h-px bg-base-content/10 mb-5"></div>

@@ -24,7 +24,7 @@ const TypewriterText = ({ x, y, fontFamily, fontSize, fontWeight, fill, textAnch
   );
 };
 
-export default function ExbabelLiveSVG() {
+export default function ExbabelLiveSVG({ dashboardOnly = false }: { dashboardOnly?: boolean } = {}) {
   const [loopKey, setLoopKey] = useState(0);
   useEffect(() => {
     const timer = setInterval(() => setLoopKey(k => k + 1), 6000);
@@ -255,6 +255,7 @@ export default function ExbabelLiveSVG() {
       </svg>
 
       {/* Floating Live Translation Card */}
+      {!dashboardOnly && <>
       <svg
         viewBox="0 0 240 150"
         fill="none"
@@ -344,6 +345,7 @@ export default function ExbabelLiveSVG() {
         <circle cx="114" cy="252" r="1.5" fill="#ffffff" />
         <text x="126" y="254" fontFamily="var(--font-sora), sans-serif" fontSize="11" fontWeight="600" fill="#ffffff">Connect Stream</text>
       </svg>
+      </>}
 </div>
   );
 }

@@ -1,3 +1,4 @@
+import LanguageClaim from "@/components/LanguageClaim";
 const liveHours = 8;
 const counts = [1, 2, 3, 4, 5];
 const money = (amount: number) => '$' + amount.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 });
@@ -54,8 +55,8 @@ const scenarios: Partial<Record<string, Scenario>> = {
     source: 'https://vonal.ai/pricing',
   },
   wordly: {
-    rows: [['10-hour package', () => 'About $1,500 to start']],
-    note: 'The figure is the starting package price, with two hours left after eight hours of use. All supported languages are included. Package hours are valid for up to 12 months.',
+    rows: [['Event package', () => 'Request a quote']],
+    note: 'Request a quote for your event duration, audience size and target languages to compare your actual cost.',
     source: 'https://www.wordly.ai/pricing',
   },
 };
@@ -72,7 +73,7 @@ export default function ServiceCosts({ slug, name }: { slug: string; name: strin
     <div className="my-6">
       <div className="rounded-2xl bg-[#293bc7] p-5 text-white sm:p-7">
         <h3 className="text-xl font-bold">One live hour in three languages uses one Exbabel hour</h3>
-        <p className="mt-2">Every Exbabel church plan includes unlimited simultaneous supported languages. A provider that meters each target language would count the same session as three language-hours.</p>
+        <p className="mt-2">Every Exbabel church plan includes <LanguageClaim>unlimited simultaneous supported languages</LanguageClaim>. A provider that meters each target language would count the same session as three language-hours.</p>
       </div>
       <h3 className="mt-8 text-xl font-bold">Estimated bill for four two-hour Sundays</h3>
       <p className="my-3 text-sm text-slate-600">

@@ -1,5 +1,6 @@
 'use client';
 
+import LanguageClaim from "@/components/LanguageClaim";
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
@@ -106,7 +107,7 @@ export default function LiveTranslationPage() {
           whileInView="whileInView" viewport={{ once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "300px" }}
           variants={staggerContainer}
         >
-          <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-base-content tracking-tight" style={{ fontFamily: 'var(--font-sora), sans-serif' }}>One Service. Unlimited Languages.</motion.h2>
+          <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-base-content tracking-tight" style={{ fontFamily: 'var(--font-sora), sans-serif' }}>One Service. <LanguageClaim>Unlimited Languages</LanguageClaim>.</motion.h2>
           <motion.p variants={fadeInUp} className="text-lg text-base-content/80 leading-relaxed font-medium">
             Most churches today face a growing challenge. Your congregation may include Spanish-speaking families, Korean-speaking members, international students, refugees, deaf and hard-of-hearing attendees, and online viewers from around the world.
           </motion.p>

@@ -1,3 +1,4 @@
+import LanguageClaim from "@/components/LanguageClaim";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -146,7 +147,7 @@ export default function ChurchTranslationPage() {
               AI church translation <span>for live services</span>
             </h1>
             <p className={styles.lead}>
-              <strong className="text-[#234fdb]">Unlimited simultaneous languages.</strong>{" "}
+              <strong className="text-[#234fdb]"><LanguageClaim>Unlimited simultaneous languages</LanguageClaim>.</strong>{" "}
               Translate one service into as many supported languages as your congregation needs. Attendees
               choose their own language for live audio or captions on their devices.
             </p>
@@ -723,7 +724,7 @@ export default function ChurchTranslationPage() {
                   {faq.question}
                   <span aria-hidden="true">+</span>
                 </summary>
-                <p>{faq.answer}</p>
+                <p><LanguageClaim>{faq.answer}</LanguageClaim></p>
               </details>
             ))}
           </div>

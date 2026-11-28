@@ -1,5 +1,6 @@
 "use client";
 
+import LanguageClaim from "@/components/LanguageClaim";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useReducedMotion } from "framer-motion";
 import { motion, AnimatePresence } from "framer-motion";
@@ -53,7 +54,7 @@ function MobileFeatureCard({ feature }: { feature: Feature }) {
                         </span>
                     )}
                 </div>
-                <h3 className="text-xl font-medium tracking-tight text-slate-900 mb-2" style={{ fontFamily: 'var(--font-sora), sans-serif' }}>{feature.title}</h3>
+                <h3 className="text-xl font-medium tracking-tight text-slate-900 mb-2" style={{ fontFamily: 'var(--font-sora), sans-serif' }}><LanguageClaim>{feature.title}</LanguageClaim></h3>
                 <p className="text-sm leading-relaxed text-slate-600 mb-4">{feature.description}</p>
                 <a href="/lab-test" className="inline-flex items-center gap-1.5 text-sm font-bold transition-all" style={{ color: feature.accentColor }}>
                     View performance report →
@@ -313,7 +314,7 @@ export default function FeatureShowcase() {
                                                     </div>
 
                                                     <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#0B1220] leading-snug" style={{ fontFamily: 'var(--font-sora), sans-serif' }}>
-                                                        {active.title}
+                                                        <LanguageClaim>{active.title}</LanguageClaim>
                                                     </h3>
                                                     <p className="text-base text-slate-600 leading-relaxed max-w-lg">
                                                         {active.description}

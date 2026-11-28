@@ -1,5 +1,6 @@
 "use client";
 
+import LanguageClaim from "@/components/LanguageClaim";
 import Image from "next/image";
 import { churchPricingPlans } from "@/components/church/churchPricingPlans";
 import Link from "next/link";
@@ -20,7 +21,7 @@ export default function Pricing({ surface = "church" }: { surface?: "church" | "
               Church &amp; House of Worship Packages
             </Title>
             <p className={styles.planningIntro}>
-              <strong className="text-[#234fdb]">Unlimited simultaneous languages on every plan.</strong>{" "}
+              <strong className="text-[#234fdb]"><LanguageClaim>Unlimited simultaneous languages on every plan</LanguageClaim>.</strong>{" "}
               Choose your package by the live hours your church needs. You can add hours as your congregation
               grows, and volume discounts apply to all packages.
             </p>
@@ -39,7 +40,7 @@ export default function Pricing({ surface = "church" }: { surface?: "church" | "
                 <div style={{ fontSize: "13px", fontWeight: "600", color: "#394dfe", marginBottom: "8px" }}>
                   {plan.hours} Hours / Month <span style={{ color: "#667085", fontWeight: "normal" }}>(~{plan.annualHours} hrs/yr)</span>
                 </div>
-                <p className="mb-2 text-sm font-semibold text-[#234fdb]">Unlimited simultaneous languages</p>
+                <p className="mb-2 text-sm font-semibold text-[#234fdb]"><LanguageClaim>Unlimited simultaneous languages</LanguageClaim></p>
                 <div style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.05em", color: "#475467", fontWeight: "600", margin: "12px 0 6px" }}>
                   Sample Meeting Types:
                 </div>
@@ -63,7 +64,7 @@ export default function Pricing({ surface = "church" }: { surface?: "church" | "
           <div className={styles.packagesComparison}>
             <h3>Feature &amp; Package Comparison</h3>
             <p className={styles.packagesComparisonSubtitle}>
-              Starter, Pro, and Unlimited all have no cap on supported target languages per live session. Included live hours and additional usage charges still apply.
+              Starter, Pro, and Unlimited all have <LanguageClaim>no cap on supported target languages per live session</LanguageClaim>. Included live hours and additional usage charges still apply.
             </p>
             <div className={styles.packagesTableWrap}>
               <table className={styles.packagesTable}>
@@ -78,9 +79,9 @@ export default function Pricing({ surface = "church" }: { surface?: "church" | "
                 <tbody>
                   <tr>
                     <th scope="row">Simultaneous supported languages</th>
-                    <td><span className={styles.tableBadge}>Unlimited</span></td>
-                    <td><span className={styles.tableBadgeFeatured}>Unlimited</span></td>
-                    <td><span className={styles.tableBadge}>Unlimited</span></td>
+                    <td><span className={styles.tableBadge}><Link href="/unlimited-languages/" className="underline underline-offset-2">Unlimited</Link></span></td>
+                    <td><span className={styles.tableBadgeFeatured}><Link href="/unlimited-languages/" className="underline underline-offset-2">Unlimited</Link></span></td>
+                    <td><span className={styles.tableBadge}><Link href="/unlimited-languages/" className="underline underline-offset-2">Unlimited</Link></span></td>
                   </tr>
                   <tr>
                     <th scope="row">How live hours are counted</th>

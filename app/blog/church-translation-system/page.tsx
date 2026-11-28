@@ -1,3 +1,4 @@
+import LanguageClaim from "@/components/LanguageClaim";
 import type { Metadata } from "next";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -577,7 +578,7 @@ export default function ChurchTranslationSystemArticle() {
                 Traditional systems may include interpreter fees, receivers, transmitters,
                 headphones, installation, and maintenance.{" "}
                 <Link href="/pricing/">Exbabel Church Starter</Link> is $39 per month with six
-                live hours and unlimited simultaneous supported languages. When overage is enabled,
+                live hours and <LanguageClaim>unlimited simultaneous supported languages</LanguageClaim>. When overage is enabled,
                 additional usage is $10 per broadcast hour.
               </p>
               <p>

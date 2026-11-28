@@ -1,3 +1,4 @@
+import LanguageClaim from "@/components/LanguageClaim";
 import type { Metadata } from "next";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -610,8 +611,7 @@ export default function OnDemandInterpretationArticle() {
                 congregation. Attendees scan a QR code printed in the bulletin or
                 projected on a screen, select their language, and listen through their
                 own earbuds. There is no hardware installed in the sanctuary, no
-                volunteer schedule to manage, and no limit on the number of languages
-                offered. The same service that once served only English speakers now
+                volunteer schedule to manage, and <LanguageClaim>no limit on the number of languages offered</LanguageClaim>. The same service that once served only English speakers now
                 serves everyone, simultaneously, without adding a minute to the
                 runtime or a dollar to the weekly budget beyond the subscription cost.
               </p>

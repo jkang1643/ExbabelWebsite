@@ -24,7 +24,7 @@ const TypewriterText = ({ x, y, fontFamily, fontSize, fontWeight, fill, text, de
   );
 };
 
-export default function ExbabelTranslateSVG() {
+export default function ExbabelTranslateSVG({ phoneOverlay = false }: { phoneOverlay?: boolean } = {}) {
     const [loopKey, setLoopKey] = useState(0);
 
   const messages = [
@@ -155,6 +155,7 @@ export default function ExbabelTranslateSVG() {
         <ProductGraphicIcon name="stop" x={596} y={422} size={10} color="#ef4444" /><text x="640" y="431" fontFamily="var(--font-sora), sans-serif" fontSize="10" fontWeight="500" fill="#ef4444" textAnchor="middle">End Session</text>
       </svg>
 
+      {!phoneOverlay && <>
       {/* Floating Join Session Card */}
       <svg
         viewBox="0 0 300 370"
@@ -203,6 +204,8 @@ export default function ExbabelTranslateSVG() {
         <rect x="36" y="316" width="228" height="40" rx="12" fill="#10b981" />
         <ProductGraphicIcon name="arrow" x={222} y={328} size={14} color="#ffffff" /><text x="150" y="341" fontFamily="var(--font-sora), sans-serif" fontSize="13" fontWeight="600" fill="#ffffff" textAnchor="middle">Join Session</text>
       </svg>
+
+      </>}
 
       {/* Floating Listener View - mobile phone frame */}
       <svg
@@ -265,7 +268,6 @@ export default function ExbabelTranslateSVG() {
         <rect x="130" y="365" width="54" height="18" rx="6" fill="#1e293b" />
         <text x="157" y="378" fontFamily="var(--font-sora), sans-serif" fontSize="7" fill="#e2e8f0" textAnchor="middle">Multi Voice</text>
       </svg>
-
     </div>
   );
 }

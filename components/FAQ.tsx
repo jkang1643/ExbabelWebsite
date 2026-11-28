@@ -1,5 +1,6 @@
 "use client";
 
+import LanguageClaim from "@/components/LanguageClaim";
 import { useState } from "react";
 import Link from "next/link";
 import { HOME_FAQ_DATA } from "@/lib/schema";
@@ -13,7 +14,7 @@ export default function FAQ() {
       // Wordly comparison
       return (
         <div className="space-y-2">
-          <p>{answerText}</p>
+          <p><LanguageClaim>{answerText}</LanguageClaim></p>
           <div className="pt-2">
             <Link
               href="/lab-test"
@@ -31,7 +32,7 @@ export default function FAQ() {
       // Equipment cost vs Exbabel
       return (
         <div className="space-y-2">
-          <p>{answerText}</p>
+          <p><LanguageClaim>{answerText}</LanguageClaim></p>
           <div className="pt-2">
             <Link
               href="/solutions/church-translation"
@@ -49,7 +50,7 @@ export default function FAQ() {
       // 180+ languages
       return (
         <div className="space-y-2">
-          <p>{answerText}</p>
+          <p><LanguageClaim>{answerText}</LanguageClaim></p>
           <div className="pt-2">
             <Link
               href="/impact"
@@ -67,7 +68,7 @@ export default function FAQ() {
       // Pricing
       return (
         <div className="space-y-2">
-          <p>{answerText}</p>
+          <p><LanguageClaim>{answerText}</LanguageClaim></p>
           <div className="pt-2">
             <Link
               href="/#pricing"
@@ -81,7 +82,7 @@ export default function FAQ() {
       );
     }
 
-    return <p>{answerText}</p>;
+    return <p><LanguageClaim>{answerText}</LanguageClaim></p>;
   };
 
   return (

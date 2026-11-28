@@ -1,3 +1,4 @@
+import LanguageClaim from "@/components/LanguageClaim";
 import SpeechReplay from "@/components/compare/SpeechReplay";
 import VendorFacts from "@/components/compare/VendorFacts";
 import Link from 'next/link';
@@ -31,7 +32,7 @@ export default async function ComparisonPage({ params }: Props) {
       <nav aria-label="Breadcrumb" className="mb-8 text-sm text-slate-600"><Link href="/compare/" className="font-semibold text-[#3042dd] hover:underline">Comparisons</Link> / {entry.name}</nav>
       <header className="border-b border-slate-200 pb-8">
         <h1 className="text-4xl font-extrabold tracking-tight text-[#394dfe] sm:text-6xl">Exbabel vs {entry.name}</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600"><strong className="text-[#234fdb]">Exbabel includes unlimited simultaneous languages on every church plan.</strong>{" "}
+        <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600"><strong className="text-[#234fdb]">Exbabel includes <LanguageClaim>unlimited simultaneous languages on every church plan</LanguageClaim>.</strong>{" "}
           Compare supported languages, simultaneous limits, and whether adding a target language changes the cost.</p>
         <nav aria-label="Page sections" className="mt-5 flex flex-wrap gap-5 text-sm font-bold text-[#3042dd]">
           <a href="#features" className="hover:underline">Platform features</a>

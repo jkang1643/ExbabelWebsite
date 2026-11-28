@@ -125,6 +125,7 @@ function AnimatedHeadline({ enabled, running }: { enabled: boolean; running: boo
   return <span aria-hidden="true" className={styles.headlineGrid}>
     <span key={cue} className={styles.titleLead} data-turning={turning} data-paused={!running}>
       {sectors.map(name => <span key={name} className={styles.measure}>AI {name} Translation System</span>)}
+      <span className={styles.phoneTitle}>AI <strong>{sectors[sectorIndex]}</strong><br />Translation System</span>
       <span className={styles.drumWindow}>
         <span className={styles.drum}>
           {Array.from({ length: 8 }, (_, face) => {
@@ -169,6 +170,7 @@ export default function GlassmorphicHero() {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [phonePreview, setPhonePreview] = useState(false);
   const [inView, setInView] = useState(false);
   const reduceMotion = useReducedMotion();
   const [mounted, setMounted] = useState(false);
@@ -179,6 +181,10 @@ export default function GlassmorphicHero() {
 
   useEffect(() => {
     setMounted(true);
+    const phone = window.matchMedia("(max-width: 700px), (max-width: 1000px) and (max-height: 600px) and (pointer: coarse)");
+    const updatePreview = () => setPhonePreview(phone.matches);
+    updatePreview();
+    phone.addEventListener("change", updatePreview);
     const updateVisibility = () => setVisible(!document.hidden);
     updateVisibility();
     document.addEventListener("visibilitychange", updateVisibility);
@@ -186,6 +192,7 @@ export default function GlassmorphicHero() {
     if (carouselRef.current) observer.observe(carouselRef.current);
     return () => {
       document.removeEventListener("visibilitychange", updateVisibility);
+      phone.removeEventListener("change", updatePreview);
       observer.disconnect();
     };
   }, []);
@@ -229,7 +236,8 @@ export default function GlassmorphicHero() {
         </div>
       </div>
 
-      <div ref={carouselRef} className={styles.carousel} role="region" aria-roledescription="carousel" aria-label="Exbabel in action"
+      <div ref={carouselRef}>
+      <div className={styles.carousel} role="region" aria-roledescription="carousel" aria-label="Exbabel in action"
         onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
         onFocusCapture={() => setFocused(true)}
         onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
@@ -248,15 +256,16 @@ export default function GlassmorphicHero() {
           const dy = event.changedTouches[0].clientY - start.y;
           if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) select(active + (dx < 0 ? 1 : -1));
         }}>
-        <div className={styles.stage}>
+        <div className={styles.stage}><div className={styles.slideTrack} style={{ transform: phonePreview ? `translateX(-${active * 100}%)` : undefined }}>
           {scenes.map((item, index) => {
             const offset = (index - active + scenes.length) % scenes.length;
             const position = offset === 0 ? "center" : offset === 1 ? "right" : "left";
             return <div key={item.title} className={styles.slide} data-position={position} data-tone={item.tone} role="group" aria-roledescription="slide"
               aria-label={`${index + 1} of ${scenes.length}: ${item.title}`} aria-hidden={index !== active}>
-              <div className={styles.artwork}>{item.graphic}</div>
+              <div className={styles.artwork}>{phonePreview && index === 0 ? <ExbabelTranslateSVG phoneOverlay /> : phonePreview && index === 1 ? <ExbabelLiveSVG dashboardOnly /> : item.graphic}</div>
             </div>;
           })}
+        </div>
         </div>
         <div className={styles.controls}>
           <button className={styles.arrowButton} type="button" onClick={() => select(active - 1)} aria-label="Previous scene"><Arrow back /></button>
@@ -275,6 +284,7 @@ export default function GlassmorphicHero() {
           </button>}
         </div>
         <span className={styles.srOnly} aria-live={playing ? "off" : "polite"} aria-atomic="true">{scene.title}, scene {active + 1} of {scenes.length}</span>
+      </div>
       </div>
     </section>
   );

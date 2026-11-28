@@ -259,3 +259,37 @@
   .churchGroup { width: 100%; flex-wrap: wrap; justify-content: center; gap: 8px 18px; padding: 0; }
   .churchGroup[aria-hidden="true"] { display: none; }
 }
+
+.phoneTitle { display: none; }
+.slideTrack { display: contents; }
+@media (max-width: 700px), (max-width: 1000px) and (max-height: 600px) and (pointer: coarse) {
+  .titleLead { padding: 0; }
+  .titleLead > .measure, .drumWindow { display: none; }
+  .phoneTitle { display: block; text-align: center; }
+  .phoneTitle strong { color: var(--hero-blue); font-weight: inherit; }
+  .supportStage { margin-top: .08em; }
+  .supportStage > .titleSupport { align-self: start; margin-top: 0; transform: none; }
+  .titleSupport, .supportMeasure { display: block; width: 100%; text-align: center; }
+  .titleSupport > :first-child, .supportMeasure > :first-child { font-size: .64em; margin-right: .12em; }
+  .cue { display: inline-block; width: .82em; height: .76em; vertical-align: -.04em; margin-inline: .12em; }
+  .typeArea, .typedPhrase { display: inline; text-align: center; }
+  .typeArea .measure { display: none; }
+  .supportMeasure > :last-child { display: inline; text-align: center; }
+  .carousel { margin: 16px auto 0; overflow: hidden; }
+  .stage { height: auto; perspective: none; }
+  .slideTrack { display: flex; transition: transform .46s cubic-bezier(.22,.68,.17,1); }
+  .stage .slide[data-position] {
+    position: relative; inset: auto; flex: 0 0 100%; width: 100%; min-width: 0;
+    box-sizing: border-box; padding: 22px max(23px, calc((100% - 560px) / 2));
+    transform: none; opacity: 1; transition: none;
+  }
+  .slide[data-tone="violet"] .artwork { --preview-rgb: 23 156 110; }
+  .slide[data-tone="green"] .artwork { --preview-rgb: 126 77 226; }
+  .artwork > div > svg:nth-of-type(2) {
+    left: -2% !important; top: 19% !important; width: 22% !important;
+    translate: none; transform: none !important; border-radius: 10% / 5% !important;
+  }
+  .controls { flex-wrap: wrap; gap: 3px; margin: 0 auto; }
+  .controls .arrowButton { display: none; }
+  .sceneButtons button { min-height: 44px; }
+}

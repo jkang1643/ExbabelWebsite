@@ -1,3 +1,4 @@
+import LanguageClaim from "@/components/LanguageClaim";
 import { Headphones, Waveform } from "@/components/church/ChurchVisuals";
 import styles from "@/app/solutions/church-translation/page.module.css";
 
@@ -14,7 +15,7 @@ export default function ChurchLanguageAccess() {
           Keep the words in view.
         </h2>
         <p>
-          With unlimited simultaneous languages, attendees can choose among supported
+          With <LanguageClaim>unlimited simultaneous languages</LanguageClaim>, attendees can choose among supported
           options in the same live session. Spoken audio and written captions cover
           different languages, so check availability for the output your audience needs.
         </p>
