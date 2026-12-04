@@ -306,16 +306,22 @@ export default function Navbar({ churchPage = false }: { churchPage?: boolean })
               Start Free Trial
             </Link>}
 
+            {pathname === "/" && (
+              <a href={appRoutes.signin} className="premium-action inline-flex lg:hidden min-h-10 items-center justify-center px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap">
+                Sign in
+              </a>
+            )}
+
             {churchPage ? <ChurchDemoLink placement="navigation" className="inline-flex min-h-11 items-center px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-primary text-white whitespace-nowrap" /> : <Link
               href="/demo"
-              className="premium-action inline-flex min-h-10 items-center justify-center px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap"
+              className={`premium-action ${pathname === "/" ? "hidden lg:inline-flex" : "inline-flex"} min-h-10 items-center justify-center px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap`}
             >
               Book a Consultation
             </Link>}
 
             <a
               href={churchPage ? "https://app.exbabel.com/signin" : appRoutes.signin}
-              className="hidden sm:block text-sm font-bold text-[#1d1c1d] hover:text-primary transition-colors px-1 py-1 whitespace-nowrap"
+              className={`hidden ${pathname === "/" ? "lg:block" : "sm:block"} text-sm font-bold text-[#1d1c1d] hover:text-primary transition-colors px-1 py-1 whitespace-nowrap`}
             >
               Log in
             </a>
