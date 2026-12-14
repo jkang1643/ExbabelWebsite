@@ -593,7 +593,7 @@ export default function ChurchTranslationSystemArticle() {
                   supporting 200+ languages and 60 premium voices.
                 </li>
                 <li>
-                  <strong>Pro ($99/mo):</strong> 12 hours of live translation with 50%
+                  <strong>Pro ($99/mo):</strong> 15 hours of live translation with 50%
                   faster speeds and 90 premium voices.
                 </li>
                 <li>

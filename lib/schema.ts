@@ -93,7 +93,7 @@ export const PRODUCTS = {
         price: 99,
         priceCurrency: "USD",
         billingPeriod: "month",
-        description: "12 hours live + 20 hours solo, 90 premium languages, 250+ caption languages, 50% faster",
+        description: "15 hours live + 20 hours solo, 90 premium languages, 250+ caption languages, 50% faster",
         url: "https://app.exbabel.com/translate/checkout?plan=pro",
       },
       {
