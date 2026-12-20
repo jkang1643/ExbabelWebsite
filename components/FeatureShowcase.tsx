@@ -1,5 +1,7 @@
 "use client";
 
+import CaptionAnimation from "./CaptionAnimation";
+import StreamingAnimation from "./StreamingAnimation";
 import LanguageClaim from "@/components/LanguageClaim";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useReducedMotion } from "framer-motion";
@@ -12,7 +14,8 @@ import { useInView } from "react-intersection-observer";
  * ───────────────────────────────────────────── */
 function MobileFeatureCard({ feature }: { feature: Feature }) {
     const videoRef = useRef<HTMLVideoElement>(null);
-    const { ref, inView } = useInView({ threshold: 0.3, triggerOnce: true });
+    const replay = feature.id === "languages" || feature.id === "continuous";
+    const { ref, inView } = useInView({ threshold: 0.3, triggerOnce: !replay });
 
     useEffect(() => {
         if (inView && videoRef.current && feature.videoSrc) {
@@ -27,7 +30,7 @@ function MobileFeatureCard({ feature }: { feature: Feature }) {
             <div className={`relative w-full ${feature.videoBg || "bg-white"}`} style={{ minHeight: feature.animationComponent ? '300px' : 'auto', maxHeight: '60vh' }}>
                 {feature.animationComponent ? (
                     <div className="absolute inset-0 w-full h-full">
-                        {feature.animationComponent}
+                        {(!replay || inView) && feature.animationComponent}
                     </div>
                 ) : (
                     <video
@@ -183,7 +186,7 @@ const FEATURES: Feature[] = [
         title: "Live Captions",
         description: "Follow live captions in 200 languages on a phone or shared screen. Listeners can also choose translated audio in 90 languages.",
         accentColor: "#8B5CF6",
-        videoSrc: "/videos/caption-languages.mp4",
+        animationComponent: <CaptionAnimation />,
         badge: "200 Caption Languages",
     },
     {
@@ -191,7 +194,7 @@ const FEATURES: Feature[] = [
         title: "Continuous Streaming Architecture",
         description: "Eliminates sentence buffering entirely. Translated speech streams in approximately two seconds \u2014 delivering a 10\u00d7 advantage over segmented systems.",
         accentColor: "#0284C7",
-        videoSrc: "/videos/continousstreamingarchitecture.mp4",
+        animationComponent: <StreamingAnimation />,
         badge: "10.2\u00d7 Faster",
     },
     {
@@ -234,9 +237,9 @@ export default function FeatureShowcase() {
             nextVideo.src = nextFeature.videoSrc;
             nextVideo.load();
             nextVideo.play().catch(() => {});
+            setActiveVideo((prev) => (prev === "A" ? "B" : "A"));
         }
-
-        setActiveVideo((prev) => (prev === "A" ? "B" : "A"));
+        (activeVideo === "A" ? videoARef : videoBRef).current?.pause();
         setActiveIdx(newIdx);
     }, [activeIdx, activeVideo]);
 
@@ -392,7 +395,6 @@ export default function FeatureShowcase() {
                                             />
                                             <video
                                                 ref={videoBRef}
-                                                src={FEATURES[1].videoSrc}
                                                 muted
                                                 loop
                                                 playsInline

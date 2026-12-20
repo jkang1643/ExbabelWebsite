@@ -1,0 +1,53 @@
+.stage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 65%, #f2f5ff, white 68%);
+}
+
+.bar {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: reveal 280ms ease-out backwards, stream 2s ease-in-out infinite;
+}
+
+.metric, .enter, .speaker {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: arrive 420ms cubic-bezier(.2,.9,.3,1.25) backwards;
+}
+
+.metric { animation-delay: 380ms; }
+.speaker { animation-delay: 820ms; }
+
+@keyframes reveal {
+    from { clip-path: inset(50% 0); }
+    to { clip-path: inset(0); }
+}
+
+@keyframes arrive {
+    from { opacity: 0; transform: translateY(8px) scale(.82); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes stream {
+    0%, 100% { opacity: 1; transform: scaleY(1.2); }
+    14% { opacity: 0.72; transform: scaleY(0.68); }
+    24% { opacity: 0.9; transform: scaleY(0.96); }
+    48%, 68% { opacity: 0.24; transform: scaleY(0.28); }
+    86% { opacity: 0.66; transform: scaleY(0.72); }
+}
+
+.signal {
+    opacity: .12;
+    animation: pulse 2.25s ease-out infinite;
+}
+
+@keyframes pulse {
+    from { opacity: .32; transform: scale(.4); }
+    to { opacity: 0; transform: scale(1.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .signal, .bar, .metric, .enter, .speaker { animation: none; }
+}
