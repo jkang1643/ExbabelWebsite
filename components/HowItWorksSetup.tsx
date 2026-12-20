@@ -189,7 +189,7 @@ export default function HowItWorksSetup() {
               AI Voice Persona Selection
             </h3>
             <p className="text-slate-300 text-sm leading-relaxed mb-6 font-medium">
-              Choose from over 90+ natural, warm AI voice personas (male, female, expressive, calm) that match your speaker&apos;s tone and style across languages.
+              Choose from over 90 natural, warm AI voice personas (male, female, expressive, calm) that match your speaker&apos;s tone and style across languages.
             </p>
             <div className="bg-slate-800/80 rounded-xl p-3 text-xs font-mono text-slate-300 border border-slate-700 flex justify-between items-center">
               <span>Selected Voice: &quot;Mateo (Spanish Warm Expressive)&quot;</span>

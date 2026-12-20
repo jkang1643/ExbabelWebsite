@@ -47,7 +47,7 @@ export default function FAQ() {
     }
 
     if (index === 7) {
-      // 180+ languages
+      // 90 voice languages and 200 caption languages
       return (
         <div className="space-y-2">
           <p><LanguageClaim>{answerText}</LanguageClaim></p>
@@ -56,7 +56,7 @@ export default function FAQ() {
               href="/impact"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline group"
             >
-              <span>Browse all 180+ supported languages and dialects directory</span>
+              <span>Browse the voice and caption language directory</span>
               <span className="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
             </Link>
           </div>

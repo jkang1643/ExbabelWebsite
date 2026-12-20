@@ -243,7 +243,7 @@ export default function ChurchInterpreterVsAiTranslationArticle() {
               </p>
 
               {/* Top Action CTAs */}
-              <p>Ready to evaluate the software for your own service? See <Link href="/solutions/churches/">Exbabel’s AI translation for churches</Link> for practical setup, listener access, and a church demo.</p>
+              <p>Ready to evaluate the software for your own service? See <Link href="/solutions/church-translation/">Exbabel’s AI translation for churches</Link> for practical setup, listener access, and a church demo.</p>
               <div className="flex flex-wrap gap-3 my-8 not-prose">
                 <a
                   href="https://app.exbabel.com/translate/checkout?plan=starter"
@@ -576,7 +576,7 @@ export default function ChurchInterpreterVsAiTranslationArticle() {
                     <tr className="hover:bg-slate-50/70 transition-colors">
                       <td className="px-6 py-4 font-bold text-slate-900">Language expansion</td>
                       <td className="px-6 py-4">Requires recruiting, vetting, and scheduling additional bilingual volunteers.</td>
-                      <td className="px-6 py-4">Instant support for 180+ languages without additional personnel.</td>
+                      <td className="px-6 py-4">Instant support for 90 voice languages and 200 caption languages without additional personnel.</td>
                     </tr>
                     <tr className="hover:bg-slate-50/70 transition-colors">
                       <td className="px-6 py-4 font-bold text-slate-900">Weekly scheduling</td>

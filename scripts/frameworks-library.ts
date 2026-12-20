@@ -518,7 +518,7 @@ When evaluating **${clean}**, modern speech platforms utilize end-to-end neural 
 2. **Hardware Receiver Logistics**: Renting or purchasing FM transmitter beltpacks (${profile.weeklyCostBefore}) leads to dead lithium batteries, lost headsets, and constant sanitization friction between services.
 3. **Volunteer Burnout**: Relying on bilingual church members causes severe mental fatigue, restricts translation to a single language, and fails whenever volunteers are unavailable.
 
-By adopting an AI SaaS infrastructure for **${clean}**, ministries eliminate hardware management and expand language coverage to 180+ global languages simultaneously.`;
+By adopting an AI SaaS infrastructure for **${clean}**, ministries eliminate hardware management and expand language coverage to 90 voice languages and 200 caption languages simultaneously.`;
   }
 
   if (hLower.includes('why') || hLower.includes('critical') || hLower.includes('demographic') || hLower.includes('importance')) {
@@ -553,7 +553,7 @@ graph LR
 
 | Translation Platform | Setup Time | Dedicated Hardware | Supported Languages | Audio Latency | Theological Accuracy | Average Monthly Cost |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Exbabel AI SaaS** | **< 2 Mins** | **Zero (BYOD QR Code)** | **180+ Languages** | **< 0.8s** | **98.4% (Church Lexicon)** | **$24 – $99 / mo** |
+| **Exbabel AI SaaS** | **< 2 Mins** | **Zero (BYOD QR Code)** | **90 voice languages and 200 caption languages** | **< 0.8s** | **98.4% (Church Lexicon)** | **$24 – $99 / mo** |
 | **Wordly.ai** | 10 Mins | Zero (BYOD) | 50+ Languages | ~2.2s | Generic Model | $150+ / mo |
 | **CaptionKit.io** | 5 Mins | OBS / Browser | Captions Only | ~1.5s | Basic Model | $49 / mo |
 | **Listen Tech FM** | 2 Hours | Transmitters & Receivers | 1–2 Languages | Instant (Analog) | N/A (Human) | $3,500 upfront + Maint |

@@ -7,7 +7,7 @@ import ChurchLanguageAccess from "@/components/church/ChurchLanguageAccess";
 import styles from "@/app/solutions/church-translation/page.module.css";
 
 export const metadata: Metadata = {
-  title: "Church Translation Pricing | Exbabel",
+  title: "Church Translation Pricing",
   description: "Unlimited simultaneous languages on every Exbabel church plan. Compare Starter, Pro, and Unlimited by included hours, features, and language coverage.",
   alternates: { canonical: "https://www.exbabel.com/pricing/" },
 };

@@ -8,6 +8,18 @@ export function generateStaticParams() {
     }));
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params;
+    const guide = guides[slug as keyof typeof guides];
+    if (!guide) notFound();
+    const canonical = "/guides/" + slug + "/";
+    return {
+        title: guide.title,
+        alternates: { canonical },
+        openGraph: { title: guide.title, url: canonical },
+    };
+}
+
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
 

@@ -22,9 +22,9 @@ export default function FeaturedStoryHero({ post }: FeaturedStoryHeroProps) {
             </span>
 
             <Link href={`/blog/${post.slug}`} className="group">
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-slate-900 tracking-tight leading-[1.08] mb-6 group-hover:text-primary transition-colors">
+              <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-slate-900 tracking-tight leading-[1.08] mb-6 group-hover:text-primary transition-colors">
                 {post.title}
-              </h1>
+              </h2>
             </Link>
 
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-lg font-normal">

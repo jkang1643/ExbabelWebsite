@@ -69,7 +69,7 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
               <span className="text-slate-300">·</span>
               <span className="font-semibold text-slate-700">2.027s Speech</span>
               <span className="text-slate-300">·</span>
-              <span className="text-slate-600">180+ Languages</span>
+              <span className="text-slate-600">200 Caption Languages</span>
             </div>
           </div>
 
@@ -290,7 +290,7 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
                 </div>
                 <h4 className="text-sm font-bold text-white mb-2">Speech-to-Speech Latency</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  End-to-end voice translation preserving speaker pacing and cadence across 180+ languages.
+                  End-to-end voice translation preserving speaker pacing and cadence across 90 languages.
                 </p>
               </div>
 
@@ -317,7 +317,7 @@ export default function BlogIndexClient({ posts }: BlogIndexClientProps) {
               Bring Real-Time Translation to Your Next Service or Conference
             </h3>
             <p className="text-sm sm:text-base text-slate-600 mb-8 leading-relaxed">
-              No expensive translation booths or proprietary receivers. Attendees simply scan a QR code and listen on their own phones in 180+ languages.
+              No expensive translation booths or proprietary receivers. Attendees simply scan a QR code and listen on their own phones in 90 languages.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a

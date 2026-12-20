@@ -106,7 +106,7 @@ export default function LabTestClient() {
     {
       feature: "Supported Global Languages",
       wordly: "Approx. 50+ languages",
-      exbabel: "180+ languages with bidirectional audio streaming",
+      exbabel: "90 voice languages and 200 caption languages",
       advantage: "Broader multilingual reach (Exbabel)",
     },
   ];

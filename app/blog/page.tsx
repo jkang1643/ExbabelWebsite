@@ -33,11 +33,11 @@ export const metadata: Metadata = {
     title: "Exbabel Insights — AI Translation & Live Services Publication",
     description:
       "Expert editorial guides on AI translation for churches, conferences, and live worship broadcasts.",
-    url: "https://exbabel.com/blog",
+    url: "https://www.exbabel.com/blog/",
     type: "website",
     images: [
       {
-        url: "https://exbabel.com/photos/blog/church-translation-hero.jpg",
+        url: "https://www.exbabel.com/photos/blog/church-translation-hero.jpg",
         width: 1200,
         height: 675,
         alt: "Exbabel Insights — AI Translation Publication",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: "Exbabel Insights — AI Translation Publication",
     description:
       "Expert editorial guides on AI translation for churches, conferences, and live worship broadcasts.",
-    images: ["https://exbabel.com/photos/blog/church-translation-hero.jpg"],
+    images: ["https://www.exbabel.com/photos/blog/church-translation-hero.jpg"],
   },
 };
 
@@ -62,7 +62,7 @@ export default function BlogIndexPage() {
   return (
     <>
       <BreadcrumbSchema
-        items={[{ name: "Blog", url: "https://exbabel.com/blog" }]}
+        items={[{ name: "Blog", url: "https://www.exbabel.com/blog/" }]}
       />
 
       <main className="min-h-screen bg-white text-slate-900 selection:bg-slate-900 selection:text-white">
@@ -75,6 +75,7 @@ export default function BlogIndexPage() {
         </div>
 
         {/* 01. Featured Story Hero (40/60 Editorial Layout) */}
+        <h1 className="sr-only">Exbabel Insights: AI translation, church AV and live audio guides</h1>
         <FeaturedStoryHero post={featuredPost} />
 
         {/* 02. Top Articles (3-Column Visual Editorial Grid) */}

@@ -380,7 +380,7 @@ export default function LiveTranslationPage() {
                 {[
                   { icon: '👥', text: 'Unlimited viewers per session' },
                   { icon: '🎥', text: 'Real-time video overlay & captions' },
-                  { icon: '🌍', text: '60+ premium languages with AI voices' },
+                  { icon: '🌍', text: '90 voice languages and 200 caption languages' },
                   { icon: '💻', text: 'Zero hardware — works with any stream' },
                   { icon: '⚡', text: 'Setup in under 5 minutes' },
                   { icon: '📞', text: 'Email & phone support' },

@@ -15,9 +15,9 @@ export default function ChurchDemoLink({
       className={className}
       onClick={() =>
         capturePostHogEvent("church_demo_cta_clicked", {
-          page: "/solutions/churches/",
+          page: "/solutions/church-translation/",
           placement,
-          destination: "/solutions/churches/#book-demo",
+          destination: "/solutions/church-translation/#book-demo",
         })
       }
     >

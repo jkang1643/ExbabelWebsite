@@ -66,7 +66,7 @@ export default function FeaturedTopicBanner() {
               </div>
 
               <div className="flex items-center justify-between text-xs text-slate-800 font-medium pt-2 border-t border-slate-900/10">
-                <span className="font-bold">180+ Languages</span>
+                <span className="font-bold">200 Caption Languages</span>
                 <span className="text-emerald-800 font-bold flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping" />
                   Active Live Stream
@@ -86,7 +86,7 @@ export default function FeaturedTopicBanner() {
             </h2>
 
             <p className="text-slate-800 text-base sm:text-lg mb-8 leading-relaxed max-w-lg font-normal">
-              Explore our complete knowledge hub covering sermon audio streams, member phone access, AV mixer routing, livestream integration, and multilingual worship.
+              Explore our guides to sermon audio, mixer setup and livestreams, or see how <Link href="/solutions/church-translation/" className="underline underline-offset-4">Exbabel’s church translation system</Link> works during a service.
             </p>
 
             <div>

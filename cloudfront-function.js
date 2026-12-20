@@ -3,9 +3,9 @@ function handler(event) {
     var uri = request.uri;
 
     // Normalize only the church commercial route; preserve unrelated routing.
-    if (uri === '/solutions/churches' || uri === '/solutions/churches/' || uri === '/solutions/churches/index.html') {
+    if (/^\/solutions\/(churches|church-translation)(\/|\/index\.html)?$/.test(uri)) {
         var host = request.headers && request.headers.host && request.headers.host.value;
-        if (uri !== '/solutions/churches/' || host !== 'www.exbabel.com') {
+        if (uri !== '/solutions/church-translation/' || host !== 'www.exbabel.com') {
             var query = [];
             var params = request.querystring || {};
             for (var key in params) {
@@ -17,7 +17,7 @@ function handler(event) {
             return {
                 statusCode: 301,
                 statusDescription: 'Moved Permanently',
-                headers: { location: { value: 'https://www.exbabel.com/solutions/churches/' + (query.length ? '?' + query.join('&') : '') } }
+                headers: { location: { value: 'https://www.exbabel.com/solutions/church-translation/' + (query.length ? '?' + query.join('&') : '') } }
             };
         }
     }

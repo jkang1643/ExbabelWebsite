@@ -105,10 +105,9 @@ export default function ImpactStats() {
                         inView={inView}
                     />
                     <StatItem
-                        value={180}
-                        suffix="+"
-                        statusSymbol="90+ Voice · 180+ Captions"
-                        description="90+ spoken voice languages and 180+ real-time caption languages supported"
+                        value={200}
+                        statusSymbol="90 Voice · 200 Captions"
+                        description="90 voice languages and 200 real-time caption languages supported"
                         delay={0.3}
                         inView={inView}
                     />

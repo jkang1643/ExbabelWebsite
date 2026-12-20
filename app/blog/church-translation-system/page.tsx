@@ -25,14 +25,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: post.seoTitle + " | Exbabel",
     description: post.metaDescription,
-    url: `https://exbabel.com${post.canonicalUrl}`,
+    url: `https://www.exbabel.com${post.canonicalUrl}/`,
     type: "article",
     publishedTime: post.datePublished,
     modifiedTime: post.dateModified,
     authors: [post.author],
     images: [
       {
-        url: `https://exbabel.com${post.featuredImage}`,
+        url: `https://www.exbabel.com${post.featuredImage}`,
         width: 1200,
         height: 675,
         alt: post.featuredImageAlt,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: post.seoTitle,
     description: post.metaDescription,
-    images: [`https://exbabel.com${post.featuredImage}`],
+    images: [`https://www.exbabel.com${post.featuredImage}`],
   },
 };
 
@@ -121,20 +121,20 @@ export default function ChurchTranslationSystemArticle() {
     <>
       <BreadcrumbSchema
         items={[
-          { name: "Blog", url: "https://exbabel.com/blog" },
+          { name: "Blog", url: "https://www.exbabel.com/blog" },
           {
             name: "Church Translation System",
-            url: `https://exbabel.com${post.canonicalUrl}`,
+            url: `https://www.exbabel.com${post.canonicalUrl}/`,
           },
         ]}
       />
       <BlogPostingSchema
         headline={post.title}
         description={post.metaDescription}
-        url={`https://exbabel.com${post.canonicalUrl}`}
+        url={`https://www.exbabel.com${post.canonicalUrl}/`}
         datePublished={post.datePublished}
         dateModified={post.dateModified}
-        image={`https://exbabel.com${post.featuredImage}`}
+        image={`https://www.exbabel.com${post.featuredImage}`}
         author={post.author}
         wordCount={post.wordCount}
       />
@@ -191,11 +191,11 @@ export default function ChurchTranslationSystemArticle() {
               className="text-3xl md:text-4xl lg:text-[2.6rem] font-extrabold text-slate-900 leading-tight tracking-tight mb-4"
               style={{ fontFamily: "var(--font-sora), sans-serif" }}
             >
-              AI Church Translation System for Live Services
+              {post.title}
             </h1>
 
             <p className="text-xl text-slate-500 font-medium mb-6">
-              Every voice. Every language. One service.
+              Compare interpreters, receivers and AI translation by cost, setup and what your congregation needs each Sunday.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500 border-b border-slate-100 pb-6">
@@ -236,7 +236,7 @@ export default function ChurchTranslationSystemArticle() {
               </p>
 
               {/* Top CTAs */}
-              <p>Evaluating Exbabel for your congregation? Explore <Link href="/solutions/churches/">AI translation for churches</Link> for the host and listener workflow, language considerations, and a church demo.</p>
+              <p>Evaluating Exbabel for your congregation? Explore <Link href="/solutions/church-translation/">AI translation for churches</Link> for the host and listener workflow, language considerations, and a church demo.</p>
               <div className="flex flex-wrap gap-3 my-8 not-prose">
                 <a
                   href="https://app.exbabel.com/translate/checkout?plan=starter"
@@ -382,7 +382,7 @@ export default function ChurchTranslationSystemArticle() {
                 sermons, prayers, and announcements difficult to follow.
               </p>
               <p>
-                The platform supports more than 200 languages and dialects overall. Voice
+                Exbabel supports 90 voice languages and 200 caption languages. Voice
                 availability varies by language and plan, while captions may cover more
                 languages than AI voice output. Confirm your priority languages before
                 launch.
@@ -541,7 +541,7 @@ export default function ChurchTranslationSystemArticle() {
                     {[
                       ["Setup", "Recruit and schedule people", "Install and manage hardware", "Start from a browser"],
                       ["Listening", "Receivers and headphones", "Receivers and headphones", "Phones, tablets, or laptops"],
-                      ["Languages", "Available interpreters", "System channels", "200+ languages and dialects; voice availability varies"],
+                      ["Languages", "Available interpreters", "System channels", "90 voice languages and 200 caption languages"],
                       ["Accessibility", "Usually audio", "Usually audio", "Live audio plus captions"],
                       ["Online reach", "Extra coordination", "Often sanctuary-focused", "Livestream and RTMP workflows"],
                       ["Cost factors", "Staff time", "Hardware and maintenance", "Subscription, usage, audio, and internet costs"],
@@ -584,13 +584,13 @@ export default function ChurchTranslationSystemArticle() {
               <p>
                 Compare your current interpreter and hardware costs with the number of
                 services and languages you support. Exbabel offers a transparent{" "}
-                <Link href="/#pricing">pricing plan</Link> designed to scale with the needs
+                <Link href="/pricing/">pricing plan</Link> designed to scale with the needs
                 of a ministry, from small church plants to international organizations.
               </p>
               <ul className="list-disc list-outside pl-6 space-y-3 my-6">
                 <li>
                   <strong>Starter ($39/mo):</strong> Includes 6 hours of live translation,
-                  supporting 200+ languages and 60 premium voices.
+                  supporting 90 voice languages and 200 caption languages.
                 </li>
                 <li>
                   <strong>Pro ($99/mo):</strong> 15 hours of live translation with 50%

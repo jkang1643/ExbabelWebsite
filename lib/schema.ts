@@ -14,7 +14,7 @@ export const COMPANY = {
   appUrl: "https://app.exbabel.com",
   logo: "https://exbabel.com/photos/exbabel_live_translation_concept_1780070697205.webp",
   description:
-    "Exbabel is the complete real-time speech-to-speech AI translation platform for churches, conferences, enterprises, and live events. Translate live video, audio, and captions into 180+ languages with sub-second latency.",
+    "Exbabel is the complete real-time speech-to-speech AI translation platform for churches, conferences, enterprises, and live events. Get audio in 90 languages and captions in 200 languages.",
   slogan: "Speak once. Be heard everywhere.",
   foundingDate: "2025",
   industry: "Artificial Intelligence / Language Technology",
@@ -60,14 +60,14 @@ export const PRODUCTS = {
     name: "Exbabel Translate",
     url: "https://exbabel.com",
     description:
-      "AI-powered church translation platform with live captions, sermon translation, and multilingual worship support for 180+ languages.",
+      "AI-powered church translation platform with live captions, sermon translation, and multilingual worship support for 90 voice languages and 200 caption languages.",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web Browser (Chrome, Firefox, Safari, Edge)",
     softwareVersion: "1.0.0",
     features: [
       "Real-time speech-to-text translation",
-      "180+ languages and dialects",
-      "90+ premium AI voices",
+      "200 caption languages",
+      "90 voice languages",
       "Sub-second latency",
       "Live captions and subtitles",
       "AI-powered sermon translation",
@@ -93,7 +93,7 @@ export const PRODUCTS = {
         price: 99,
         priceCurrency: "USD",
         billingPeriod: "month",
-        description: "15 hours live + 20 hours solo, 90 premium languages, 250+ caption languages, 50% faster",
+        description: "15 hours live + 20 hours solo, 90 voice languages and 200 caption languages, 50% faster",
         url: "https://app.exbabel.com/translate/checkout?plan=pro",
       },
       {
@@ -116,7 +116,7 @@ export const PRODUCTS = {
     softwareVersion: "1.0.0",
     features: [
       "Live video translation overlay",
-      "Real-time AI voiceover in 60+ languages",
+      "Real-time AI voiceover in 90 languages",
       "Synchronized live captions",
       "OBS Studio integration",
       "vMix and Wirecast compatible",
@@ -185,7 +185,7 @@ export const HOME_FAQ_DATA: { question: string; answer: string }[] = [
   {
     question: "How do church members and event attendees listen to live translation on their phones?",
     answer:
-      "Attendees listen instantly by scanning a QR code or visiting a short web link on any iOS or Android smartphone browser. They select their language from 180+ options and hear high-definition, translated speech in real time using their standard headphones or Bluetooth earbuds. No app installation, app store login, or hardware receiver is needed.",
+      "Attendees listen instantly by scanning a QR code or visiting a short web link on any iOS or Android smartphone browser. They select their language from 90 voice languages and hear high-definition, translated speech in real time using their standard headphones or Bluetooth earbuds. No app installation, app store login, or hardware receiver is needed.",
   },
   {
     question: "How does Exbabel compare to Wordly for church and live event translation?",
@@ -215,7 +215,7 @@ export const HOME_FAQ_DATA: { question: string; answer: string }[] = [
   {
     question: "How many languages and live AI voiceovers are supported?",
     answer:
-      "Exbabel supports real-time translation into 180+ global languages and regional dialects, including Spanish, Portuguese, French, Mandarin Chinese, Cantonese, Korean, Vietnamese, Arabic, Hindi, Tagalog, Ukrainian, and Haitian Creole. More than 90 languages feature ultra-realistic natural AI speech voices, and 250+ languages are available for live on-screen captions.",
+      "Exbabel offers translated audio in 90 languages and live captions in 200 languages. Check the language directory for voice availability.",
   },
   {
     question: "Can Exbabel be used for conferences, business meetings, and universities?",

@@ -396,7 +396,7 @@ function WorkflowGraphic({ stage }: { stage: number }) {
               <strong>Exbabel</strong>
               <span>Host setup</span>
             </div>
-            <span className={s.uiLabel}>90+ Voice &amp; 180+ Caption Languages</span>
+            <span className={s.uiLabel}>90 Voice &amp; 200 Caption Languages</span>
             <div className={s.selectedLanguages}>
               <span>English</span>
               <span>Spanish</span>
@@ -406,7 +406,7 @@ function WorkflowGraphic({ stage }: { stage: number }) {
             <Waveform />
             <strong className={s.sessionAction}>Start broadcasting</strong>
           </div>
-          <p>Select supported languages (90+ voice, 180+ caption languages).</p>
+          <p>Select supported languages (90 voice, 200 caption languages).</p>
         </>
       )}
       {stage === 2 && (
@@ -504,7 +504,7 @@ const steps = [
   {
     title: "Set up the session",
     role: "Host",
-    text: "Open church broadcasting, select supported languages for your service (choose from 90+ spoken voice languages and 180+ live caption languages), and start broadcasting. Join from a second device to check the audio or captions your attendees will receive.",
+    text: "Open church broadcasting, select supported languages for your service (choose from 90 voice languages and 200 live caption languages), and start broadcasting. Join from a second device to check the audio or captions your attendees will receive.",
   },
   {
     title: "Share attendee access",

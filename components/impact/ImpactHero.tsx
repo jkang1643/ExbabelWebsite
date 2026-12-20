@@ -151,7 +151,7 @@ export default function ImpactHero() {
                     <div className="hidden md:block absolute left-2/4 top-[30%] bottom-[30%] w-px bg-gradient-to-b from-transparent via-slate-300/40 to-transparent" />
                     <StatCard
                         value={90}
-                        suffix="+"
+                        suffix=""
                         label="Languages with Voices"
                         sublabel="Natural AI-powered TTS across all tiers"
                         delay={0.5}

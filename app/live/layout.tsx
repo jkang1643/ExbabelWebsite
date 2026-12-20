@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Exbabel Live — Real-Time Video Translation",
-    description: "Transform any livestream into a multilingual experience. AI voice translation, video overlays, and live captions in 60+ languages.",
+    description: "Transform any livestream into a multilingual experience. AI voice translation in 90 languages, video overlays, and live captions in 200 languages.",
     images: ["/photos/exbabel-product-video-picture.webp"],
   },
 };

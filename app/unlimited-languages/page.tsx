@@ -36,7 +36,7 @@ export default function UnlimitedLanguages() {
     <section className={styles.coverage}>
       <h2>One invitation reaches the whole room.</h2>
       <div><p>Put one QR code on the welcome slide. A visitor scans it, picks a language, and follows the sermon on their own phone. No receiver to hand out or app to download.</p>
-      <p>Exbabel offers spoken audio in 90+ languages and written captions in 180+. Audio and caption coverage differ. <Link className={styles.link} href="/demo/">Check your congregation’s languages with us</Link>.</p></div>
+      <p>Exbabel offers spoken audio in 90 languages and written captions in 200. Audio and caption coverage differ. <Link className={styles.link} href="/demo/">Check your congregation’s languages with us</Link>.</p></div>
     </section>
     <section className={styles.evidence}>
       <h2>Compare what your church actually gets.</h2>

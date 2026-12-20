@@ -108,7 +108,7 @@ const VOICE_LANGUAGES: Language[] = [
     { code: 'MAI', name: 'Maithili', country: 'in', support: 'voice' },
 ];
 
-// ── Caption-Only Languages (additional 106 to reach 196 total) ────────────
+// ── Caption-Only Languages ────────────
 const CAPTION_LANGUAGES: Language[] = [
     { code: 'EO', name: 'Esperanto', country: 'eu', support: 'captions' },
     { code: 'FY', name: 'Frisian', country: 'nl', support: 'captions' },
@@ -226,10 +226,10 @@ const COL2 = VOICE_LANGUAGES.slice(Math.ceil(VOICE_LANGUAGES.length / 2));
 
 type FilterType = "all" | "voice" | "captions";
 
-const FILTERS: { key: FilterType; label: string; count: number; icon: string; color: string }[] = [
-    { key: "all", label: "All Languages", count: ALL_LANGUAGES.length, icon: "🌍", color: "#394DFE" },
-    { key: "voice", label: "Voice + Captions", count: VOICE_LANGUAGES.length, icon: "🗣", color: "#059669" },
-    { key: "captions", label: "Captions Only", count: CAPTION_LANGUAGES.length, icon: "📝", color: "#8B5CF6" },
+const FILTERS: { key: FilterType; label: string; icon: string; color: string }[] = [
+    { key: "all", label: "All examples", icon: "🌍", color: "#394DFE" },
+    { key: "voice", label: "Voice + Captions", icon: "🗣", color: "#059669" },
+    { key: "captions", label: "Captions Only", icon: "📝", color: "#8B5CF6" },
 ];
 
 export default function InterfacePreview() {
@@ -450,7 +450,7 @@ export default function InterfacePreview() {
                   One message.<br/>Every language.
               </motion.h2>
               <motion.p variants={itemVariants} className="text-xl text-gray-600 mb-10 max-w-lg leading-relaxed">
-                  Exbabel translates your content into 196 languages and dialects as it&apos;s happening, so everyone can follow along.
+                  Exbabel delivers translated audio in 90 languages and live captions in 200 languages.
               </motion.p>
 
               <motion.button 
@@ -460,7 +460,7 @@ export default function InterfacePreview() {
               >
                   <div className="absolute inset-0 bg-gradient-to-r from-[#FFD6E5]/40 via-[#EAD6FF]/40 to-[#D6F5FF]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   <span className="relative z-10 text-[#0B1220] font-semibold text-lg flex items-center gap-2">
-                      Browse 196 Languages
+                      Explore language options
                       <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                   </span>
               </motion.button>
@@ -526,8 +526,8 @@ export default function InterfacePreview() {
             <div className="max-w-7xl w-full mx-auto flex-1 flex flex-col h-full">
                 <div className="flex justify-between items-center mb-6 shrink-0">
                     <div>
-                        <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[0.015em] mb-2" style={{ fontFamily: "var(--font-sora), sans-serif" }}>196 Supported Languages</h2>
-                        <p className="text-gray-400">Real-time captions across all 196 languages. Voice translation for 90.</p>
+                        <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[0.015em] mb-2" style={{ fontFamily: "var(--font-sora), sans-serif" }}>Language examples</h2>
+                        <p className="text-gray-400">Explore examples from 90 voice languages and 200 caption languages.</p>
                     </div>
                     <button 
                       onClick={() => setIsModalOpen(false)}
@@ -552,7 +552,6 @@ export default function InterfacePreview() {
                         >
                             <span>{f.icon}</span>
                             <span>{f.label}</span>
-                            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/10">{f.count}</span>
                         </button>
                     ))}
                 </div>
@@ -598,15 +597,14 @@ export default function InterfacePreview() {
                     ))}
                     {filteredLanguages.length === 0 && (
                         <div className="col-span-full py-12 text-center text-gray-500">
-                          No languages found matching &quot;{search}&quot;.
+                          No examples found matching &quot;{search}&quot;.
                         </div>
                     )}
                 </div>
 
                 {/* Footer count */}
                 <div className="shrink-0 pt-4 text-center text-xs text-white/30">
-                    Showing {filteredLanguages.length} of {ALL_LANGUAGES.length} languages.
-                    {filter === "all" && ` ${VOICE_LANGUAGES.length} with voice + captions · ${CAPTION_LANGUAGES.length} captions only.`}
+                    Showing {filteredLanguages.length} examples. Contact us to confirm availability for your service.
                 </div>
             </div>
           </motion.div>

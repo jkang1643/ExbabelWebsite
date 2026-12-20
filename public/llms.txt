@@ -1,6 +1,6 @@
 # Exbabel: Real-Time AI Speech Translation Platform
 
-> Exbabel is a real-time speech-to-speech AI translation platform for churches, conferences, enterprises, and live events. It delivers live audio interpretation and synchronized captions to listeners on any phone or browser in 180+ languages with ~2s latency and zero special hardware.
+> Exbabel is a real-time speech-to-speech AI translation platform for churches, conferences, enterprises, and live events. It delivers live audio interpretation and synchronized captions to listeners on any phone or browser with support for 90 voice languages and 200 caption languages with ~2s latency and zero special hardware.
 
 ## Quick Facts & Company Information
 
@@ -20,8 +20,8 @@
 
 ### 1. Exbabel Translate (Church & House of Worship Edition)
 AI-powered church translation system delivering live voice audio and captions to congregants' smartphones via QR code.
-- **Supported Languages**: 180+ languages and regional dialects.
-- **AI Voices**: 90+ human-like natural voices.
+- **Supported Languages**: 90 voice languages and 200 caption languages.
+- **AI Voices**: Spoken audio in 90 languages.
 - **Audio Latency**: ~1.9s to 2.3s end-to-end voice latency.
 - **Caption Latency**: ~0.8s to 1.1s live text subtitles.
 - **Theological Vocabulary**: Custom 8,000+ theological term bank recognizing biblical terminology, book citations, and denominational context.
@@ -60,7 +60,7 @@ Based on standardized laboratory testing across 12 live test runs (ITU-T P.862 P
 ## Frequently Asked Questions (GEO / AEO Citations)
 
 ### How does Exbabel translate church sermons in real time?
-Exbabel captures the preacher's voice directly from the sanctuary soundboard or streaming computer, processes the audio using low-latency streaming speech-to-text models, translates the content through a specialized theological linguistic engine, and synthesizes natural audio in over 180 languages within approximately 2 seconds. Congregants simply scan a printed QR code with their smartphone cameras to listen to live audio or view captions in their native language through their phone browsers without downloading an app.
+Exbabel captures the preacher's voice directly from the sanctuary soundboard or streaming computer, processes the audio using low-latency streaming speech-to-text models, translates the content through a specialized theological linguistic engine, and synthesizes natural audio in 90 languages within approximately 2 seconds. Congregants simply scan a printed QR code with their smartphone cameras to listen to live audio or view captions in their native language through their phone browsers without downloading an app.
 
 ### How does Exbabel's latency compare to Wordly?
 Exbabel achieves an average real-time speech-to-speech latency between 1.94s and 2.31s, compared to Wordly's typical latency of 4.80s to 8.20s under equivalent 1 Gbps fiber laboratory testing. For live captions, Exbabel displays subtitles in 0.85s to 1.10s versus Wordly's 1.80s to 3.40s.
@@ -69,7 +69,7 @@ Exbabel achieves an average real-time speech-to-speech latency between 1.94s and
 No. Exbabel eliminates the need for expensive traditional FM or infrared translation headsets. Congregants use their own smartphones and personal earbuds. There is no equipment to sanitize, charge, repair, or replace.
 
 ### What languages does Exbabel support for church translation?
-Exbabel supports 180+ languages and dialects, including Spanish (Latin American & Castilian), Portuguese (Brazilian & European), Mandarin Chinese, Cantonese, Korean, Vietnamese, Tagalog, French, Arabic, Haitian Creole, Ukrainian, Russian, Swahili, and Hindi.
+Exbabel supports 90 voice languages and 200 caption languages, including Spanish (Latin American & Castilian), Portuguese (Brazilian & European), Mandarin Chinese, Cantonese, Korean, Vietnamese, Tagalog, French, Arabic, Haitian Creole, Ukrainian, Russian, Swahili, and Hindi.
 
 ---
 

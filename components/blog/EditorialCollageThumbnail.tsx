@@ -182,7 +182,7 @@ export default function EditorialCollageThumbnail({
 
             {/* Top Metric Pill */}
             <div className="absolute top-3 sm:top-4 right-3 sm:right-4 z-20 md:backdrop-blur-md bg-white/10 border border-white/25 rounded-full px-3 py-1 shadow-lg text-[11px] font-semibold text-white/95">
-              {editorialPill.metricText || "180+ Languages · 0.98s Latency"}
+              {editorialPill.metricText || "200 Caption Languages · 0.98s Latency"}
             </div>
           </div>
         )}

@@ -702,7 +702,7 @@ export default function ChurchTranslationEquipmentArticle() {
               {/* Mid-Article CTA */}
               <ArticleCTA
                 headline="Model Your Sanctuary's Real-Time Translation"
-                description="Test Exbabel's AI sermon translation with your own microphone and soundboard. Attendees listen on their own smartphones in Spanish, Korean, Portuguese, and 180+ languages."
+                description="Test Exbabel's AI sermon translation with your own microphone and soundboard. Attendees listen on their own smartphones in Spanish, Korean, Portuguese or another supported voice language."
                 primaryText="Start a Free Trial"
                 primaryHref="https://app.exbabel.com/translate/checkout?plan=starter"
                 secondaryText="Explore Church Solution"
@@ -797,7 +797,7 @@ export default function ChurchTranslationEquipmentArticle() {
                     <tr className="hover:bg-slate-50">
                       <td className="p-3 font-medium text-slate-900">Multi-ethnic community, 2&ndash;10+ languages</td>
                       <td className="p-3"><span className="px-2 py-0.5 rounded text-xs bg-sky-100 text-sky-800">Phone AI + Loaner Pool</span></td>
-                      <td className="p-3">Instant scale across 180+ languages, zero receiver chores</td>
+                      <td className="p-3">Instant scale across 90 voice languages and 200 caption languages, zero receiver chores</td>
                       <td className="p-3 text-amber-700 font-medium">Guest Wi-Fi congestion and cellular reception</td>
                     </tr>
                     <tr className="hover:bg-slate-50">
@@ -882,7 +882,7 @@ export default function ChurchTranslationEquipmentArticle() {
                       <td className="p-3 font-medium text-slate-900">Immediate language coverage needed</td>
                       <td className="p-3">5</td>
                       <td className="p-3">High for 1 language</td>
-                      <td className="p-3 font-semibold text-emerald-700">High for 180+ languages</td>
+                      <td className="p-3 font-semibold text-emerald-700">High for 90 voice languages and 200 caption languages</td>
                       <td className="p-3 font-semibold text-emerald-700">Maximum coverage</td>
                     </tr>
                     <tr className="hover:bg-slate-50">

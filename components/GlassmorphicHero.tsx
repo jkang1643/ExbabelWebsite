@@ -211,10 +211,10 @@ export default function GlassmorphicHero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.copy}>
-        <h1 id="hero-title" className={`${styles.title} homepage-section-title`}>
-          <span className={styles.srOnly}>AI Church Translation System for Live Sermons and Services</span>
+        <h1 id="hero-title" className={styles.srOnly}>Live AI translation for churches, events, businesses and schools</h1>
+        <div className={`${styles.title} homepage-section-title`}>
           <AnimatedHeadline enabled={mounted && reduceMotion === false} running={visible && !paused} />
-        </h1>
+        </div>
         <p className={styles.description}>
           Speak in your language. Your audience can listen to live translated audio or read captions on their phones, without an app or special receiver.
         </p>

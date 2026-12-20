@@ -203,15 +203,15 @@ export default function LaserFocusedHowItWorks() {
         <div className="layout-spine max-w-4xl mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-h1 text-primary">180+</div>
-              <div className="text-eyebrow text-base-muted mt-1">Languages</div>
+              <div className="text-h1 text-primary">200</div>
+              <div className="text-eyebrow text-base-muted mt-1">Caption Languages</div>
             </div>
             <div>
               <div className="text-h2 text-base-ink">Real-Time</div>
               <div className="text-eyebrow text-base-muted mt-1">Translation</div>
             </div>
             <div>
-              <div className="text-h1 text-primary">90+</div>
+              <div className="text-h1 text-primary">90</div>
               <div className="text-eyebrow text-base-muted mt-1">AI Voices</div>
             </div>
             <div>

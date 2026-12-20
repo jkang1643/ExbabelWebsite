@@ -257,7 +257,7 @@ const PlanCard = ({ planKey, count, isActive, onClick }: {
                 ${isActive ? "shadow-lg" : "bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20"}`}>
             <Image src={cfg.art} alt="" width={48} height={36} className="w-12 h-9 object-cover rounded-md mb-1" />
             <span className="text-base font-bold text-white">{planKey}</span>
-            <span className="text-xs mt-0.5 font-semibold" style={{ color: cfg.color }}>{count} languages</span>
+            <span className="text-xs mt-0.5 font-semibold" style={{ color: cfg.color }}>{count} locales</span>
             <span className="text-[10px] text-white/40 mt-1 leading-tight max-w-[130px]">
                 {cfg.desc.split("·")[0].trim()}
             </span>
@@ -313,7 +313,7 @@ export default function LanguagesShowcase() {
                         AI Voices for Every Plan
                     </h2>
                     <p className="text-lg text-white/60 max-w-2xl mx-auto">
-                        All tiers include high-quality voice support. Choose your plan to access our full library of 90+ languages and premium AI models.
+                        Exbabel offers 90 voice languages and 200 caption languages. Explore voice options by plan, including regional variants.
                     </p>
                 </motion.div>
 
@@ -395,7 +395,7 @@ export default function LanguagesShowcase() {
 
                 <motion.p className="text-center text-xs text-white/25 mt-4"
                      animate={inView ? { } : { }} transition={{ delay: 0.7 }}>
-                    Showing {sorted.length} of {ALL_LANGUAGES.length} languages.
+                    Showing {sorted.length} of {ALL_LANGUAGES.length} voice locales, including regional variants.
                     All plans include real-time translation. Voice tier determines quality and expressiveness.
                 </motion.p>
             </div>

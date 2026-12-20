@@ -31,7 +31,7 @@ export default function ChurchBookingCalendar() {
       recorded.current = true;
       setCompleted(true);
       capturePostHogEvent("church_demo_scheduled", {
-        page: "/solutions/churches/",
+        page: "/solutions/church-translation/",
       });
     };
     window.addEventListener("message", onMessage);

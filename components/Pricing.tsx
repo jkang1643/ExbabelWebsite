@@ -114,16 +114,16 @@ export default function Pricing({ surface = "church" }: { surface?: "church" | "
                     <td>—</td>
                   </tr>
                   <tr>
-                    <td>Spoken Voice Languages (Audio)</td>
-                    <td><span className={styles.checkIcon}>✅ 90+ Languages</span></td>
-                    <td><span className={styles.checkIcon}>✅ 90+ Languages</span></td>
-                    <td><span className={styles.checkIcon}>✅ 90+ Languages</span></td>
+                    <td>Voice Languages (Audio)</td>
+                    <td><span className={styles.checkIcon}>✅ 90 Voice Languages</span></td>
+                    <td><span className={styles.checkIcon}>✅ 90 Voice Languages</span></td>
+                    <td><span className={styles.checkIcon}>✅ 90 Voice Languages</span></td>
                   </tr>
                   <tr>
                     <td>Live Caption Languages (Subtitles)</td>
-                    <td><span className={styles.checkIcon}>✅ 180+ Languages</span></td>
-                    <td><span className={styles.checkIcon}>✅ 180+ Languages</span></td>
-                    <td><span className={styles.checkIcon}>✅ 180+ Languages</span></td>
+                    <td><span className={styles.checkIcon}>✅ 200 Caption Languages</span></td>
+                    <td><span className={styles.checkIcon}>✅ 200 Caption Languages</span></td>
+                    <td><span className={styles.checkIcon}>✅ 200 Caption Languages</span></td>
                   </tr>
                   <tr>
                     <td>In Person &amp; Virtual (WebRTC)</td>

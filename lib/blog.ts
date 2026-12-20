@@ -53,7 +53,7 @@ export const BLOG_CATEGORIES: BlogCategoryInfo[] = [
     description:
       "Real-time speech-to-speech AI translation pipelines, low-latency streaming protocols, and live broadcast engineering.",
     pillarTitle: "The Future of Real-Time Speech-to-Speech Streaming",
-    tagline: "Sub-Second Latency · WebRTC & RTMP · 180+ Languages · Zero Hardware",
+    tagline: "Sub-Second Latency · WebRTC & RTMP · 200 Caption Languages · Zero Hardware",
   },
   {
     slug: "ai-translation",
@@ -575,13 +575,13 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "church-translation-system",
-    title: "AI Church Translation System for Live Services",
+    title: "How to Choose a Church Translation System",
     seoTitle:
-      "Church Translation System — Live AI Voice Translation & Captions",
+      "How to Choose a Church Translation System",
     metaDescription:
-      "Give every worshipper access to live sermons in their language with Exbabel's AI church translation system. Stream translated audio and captions on any device.",
+      "Compare church translation systems by cost, equipment, staffing and language coverage. Learn when to use interpreters, receivers or AI translation.",
     excerpt:
-      "Exbabel is a church translation system that turns live speech into translated audio and captions during the service. Attendees scan a QR code, choose a language, and follow the message on their own devices.",
+      "Compare interpreter-led services, receiver systems and AI translation. See what each option costs and how it fits your church’s sound setup.",
     author: "Exbabel Editorial Team",
     datePublished: "2026-09-16",
     dateModified: "2026-09-16",
@@ -639,7 +639,7 @@ export const BLOG_POSTS: BlogPost[] = [
     seoTitle:
       "On-Demand Interpretation Services: AI vs. $200/hr Human Interpreters",
     metaDescription:
-      "Discover how AI-powered on-demand interpretation services are replacing costly human interpreters for conferences, churches, and live events. No hardware, 180+ languages, instant setup.",
+      "Discover how AI-powered on-demand interpretation services are replacing costly human interpreters for conferences, churches, and live events. No hardware, 90 voice languages and 200 caption languages, instant setup.",
     excerpt:
       "A new category of on-demand interpretation services, powered by AI, is rewriting the economics and logistics of live event translation. This guide explains exactly how that shift works.",
     author: "Exbabel Research",
@@ -672,7 +672,7 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     editorialPill: {
       statusText: "Speech-to-Speech Engine",
-      metricText: "180+ Languages · 0.98s Latency",
+      metricText: "200 Caption Languages · 0.98s Latency",
       pipelineSteps: ["Audio", "STT", "Translate", "TTS"],
     },
     relatedPosts: ["simultaneous-interpretation-guide", "best-real-time-translation-apps", "church-translation-system"],

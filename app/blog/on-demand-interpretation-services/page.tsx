@@ -57,7 +57,7 @@ const TOC = [
   { id: "ai-vs-human-interpreters", label: "AI vs. Human Interpreters" },
   { id: "real-use-cases", label: "Real Use Cases" },
   { id: "evaluation-checklist", label: "Provider Evaluation Checklist" },
-  { id: "180-plus-language-support", label: "Why 180+ Language Support Matters" },
+  { id: "180-plus-language-support", label: "Why 90 Voice Languages Matter" },
   { id: "conclusion", label: "Conclusion" },
 ];
 
@@ -313,7 +313,7 @@ export default function OnDemandInterpretationArticle() {
                 <Link href="/">Exbabel</Link>, remove that bottleneck entirely.
                 There is no waiting for a human to become available. The AI engine is
                 always on, handles unlimited concurrent users, and supports{" "}
-                <Link href="/how-it-works">180-plus languages</Link> from the same
+                <Link href="/how-it-works">90 voice languages</Link> from the same
                 interface. For event organizers, that difference is existential: you
                 stop managing interpreter logistics and start managing attendee
                 experience.
@@ -452,7 +452,7 @@ export default function OnDemandInterpretationArticle() {
                 pair, often with minimums. A single day of two-language interpretation
                 at a conference can cost $3,200 to $6,400. Exbabel&rsquo;s{" "}
                 <Link href="/#pricing">Starter plan begins at $39 per month</Link>{" "}
-                and supports 180+ language groups. Even accounting for the fact that
+                and supports 90 voice languages and 200 caption languages. Even accounting for the fact that
                 AI is not yet the right tool for every scenario, the cost differential
                 for conference-scale events is not a percentage improvement. It is an
                 order-of-magnitude shift.
@@ -460,7 +460,7 @@ export default function OnDemandInterpretationArticle() {
               <p>
                 Finally, there is the problem of the unexpected attendee. A
                 last-minute registration from Japan, Brazil, or Saudi Arabia used to
-                mean an awkward apology. With 180-plus languages always available,
+                mean an awkward apology. With 90 voice languages always available,
                 that panic disappears. You serve every attendee, every time, without
                 scrambling to find a last-minute interpreter who may or may not be
                 available.
@@ -547,7 +547,7 @@ export default function OnDemandInterpretationArticle() {
                     {[
                       ["Hardware Required", "Booths, headsets, receivers, technician", "Smartphone the attendee already owns"],
                       ["Cost", "$200–$400+/hr per language", "$39/mo Church Starter + $10 per extra broadcast hour when enabled"],
-                      ["Languages", "1–2 per interpreter", "180+ simultaneously"],
+                      ["Languages", "1–2 per interpreter", "90 voice languages and 200 caption languages"],
                       ["Availability", "Advance booking with minimums", "Instant, 24/7, no scheduling"],
                       ["Setup Time", "2–4 hour tech rehearsal", "Under 5 minutes"],
                       ["Scalability", "One pair per interpreter", "Unlimited concurrent languages and sessions"],
@@ -686,10 +686,10 @@ export default function OnDemandInterpretationArticle() {
               <ol className="list-decimal list-outside pl-6 space-y-4 my-6">
                 <li>
                   <strong>Language coverage</strong> is the first filter. Does the
-                  provider offer 180-plus languages, or are they limited to the most
+                  provider offer 90 voice languages, or are they limited to the most
                   common two or three? A provider that covers only Spanish, Mandarin,
                   and French cannot serve the attendee who needs Vietnamese, Swahili,
-                  or Ukrainian. Exbabel&rsquo;s 180-plus language library means you
+                  or Ukrainian. Exbabel&rsquo;s 90-language voice library means you
                   never turn someone away because their language is not supported.
                 </li>
                 <li>
@@ -748,11 +748,11 @@ export default function OnDemandInterpretationArticle() {
 
               {/* ── Section 8 ────────────────────────────────────────── */}
               <h2 id="180-plus-language-support">
-                Why 180+ Language Support Matters (vs. Traditional 2–3 Language
+                Why 90 Voice Languages Matter (vs. Traditional 2–3 Language
                 Interpreters)
               </h2>
               <p>
-                The difference between supporting two languages and supporting 180 is
+                The difference between supporting two languages and supporting 90 is
                 not just a bigger number on a spec sheet. It changes who can attend
                 your events and what kind of organization you can be.
               </p>
@@ -765,7 +765,7 @@ export default function OnDemandInterpretationArticle() {
                 languages because going beyond that is simply not practical.
               </p>
               <p>
-                AI on-demand interpretation services that support 180-plus languages
+                AI on-demand interpretation services that support 90 voice languages
                 invert that logic. Adding a language costs nothing and requires no
                 additional staffing. A global tech conference with attendees from 40
                 countries can serve all 40 languages, not just the top three. A church
@@ -786,7 +786,7 @@ export default function OnDemandInterpretationArticle() {
                 organization.
               </p>
               <p>
-                Exbabel&rsquo;s 180-plus language support is not a marketing bullet point.
+                Exbabel&rsquo;s 90-language voice support is not a marketing bullet point.
                 It is the feature that makes on-demand AI interpretation viable for
                 truly global events. When every language is always available, you stop
                 thinking about interpretation as a scarce resource to be rationed and
@@ -806,7 +806,7 @@ export default function OnDemandInterpretationArticle() {
                 afford two or three languages, leaving everyone else to fend for
                 themselves. The rise of AI-powered on-demand interpretation services
                 changes the equation entirely. For the cost of a single human
-                interpreter&rsquo;s minimum booking, you can cover 180-plus languages for
+                interpreter&rsquo;s minimum booking, you can cover 90 voice languages for
                 an entire month of events. No hardware, no scheduling, no minimums,
                 and no attendee left out.
               </p>
@@ -814,7 +814,7 @@ export default function OnDemandInterpretationArticle() {
                 Exbabel is built for this moment. Our platform delivers instant AI
                 interpretation through a QR code that works on any smartphone. The{" "}
                 <Link href="/#pricing">Starter plan begins at $39 per month</Link>.
-                The language library spans 180-plus languages. And you can test the
+                The language library spans 90 voice languages. And you can test the
                 entire experience with a{" "}
                 <a href="https://app.exbabel.com/translate/checkout?plan=starter">
                   30-day free trial
@@ -844,7 +844,7 @@ export default function OnDemandInterpretationArticle() {
             {/* ── Final CTA ──────────────────────────────────────────── */}
             <ArticleCTA
               headline="See Exbabel in Action"
-              description="Start translating your events into 180+ languages. No hardware required, no app downloads, setup in under 5 minutes."
+              description="Start translating your events into 90 languages by voice or 200 by caption. No hardware required, no app downloads, setup in under 5 minutes."
               primaryText="Start Free Trial"
               primaryHref="https://app.exbabel.com/translate/checkout?plan=starter"
               secondaryText="Talk to Our Team"

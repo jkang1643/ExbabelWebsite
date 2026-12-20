@@ -19,9 +19,9 @@ import { churchFAQs } from "./content";
 import styles from "./page.module.css";
 
 const title =
-  "Church Translation System — AI Audio & Captions for Live Services | Exbabel";
+  "Church Translation System for Live Services | Exbabel";
 const description =
-  "Live AI church translation with unlimited simultaneous languages, 90+ spoken voice languages, and 180+ caption languages. No app required.";
+  "Translate sermons live with audio in 90 languages and captions in 200 languages. Congregants join by QR code on their phones. Plans start at $39/month.";
 const canonical = "https://www.exbabel.com/solutions/church-translation/";
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -111,7 +111,7 @@ export default function ChurchTranslationPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
-            "@id": "https://www.exbabel.com/solutions/churches/#app",
+            "@id": "https://www.exbabel.com/solutions/church-translation/#app",
             name: "Exbabel Church Translation",
             url: canonical,
             description:
@@ -124,7 +124,7 @@ export default function ChurchTranslationPage() {
             },
             offers: {
               "@type": "Offer",
-              url: "https://www.exbabel.com/#pricing",
+              url: "https://www.exbabel.com/pricing/",
               priceCurrency: "USD",
               price: "39",
               description: "Starter plan with 6 live hours per month and unlimited simultaneous supported languages.",
@@ -144,25 +144,24 @@ export default function ChurchTranslationPage() {
         >
           <div className={styles.heroCopy}>
             <h1 id="church-title">
-              AI church translation <span>for live services</span>
+              AI church translation system <span>for live services</span>
             </h1>
             <p className={styles.lead}>
               <strong className="text-[#234fdb]"><LanguageClaim>Unlimited simultaneous languages</LanguageClaim>.</strong>{" "}
-              Translate one service into as many supported languages as your congregation needs. Attendees
-              choose their own language for live audio or captions on their devices.
+              Connect your church soundboard to a computer. Congregants scan a QR code to hear the sermon or read live captions in their language on their phones.
             </p>
             <div className={styles.heroLangBadges}>
               <div className={styles.heroLangBadge}>
                 <span className={styles.heroLangIcon} aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8" /></svg>
                 </span>
-                <span><strong>90+</strong> Spoken Voice Languages</span>
+                <span><strong>90</strong> Voice Languages</span>
               </div>
               <div className={styles.heroLangBadge}>
                 <span className={styles.heroLangIcon} aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M7 10h6m-6 4h10" /></svg>
                 </span>
-                <span><strong>180+</strong> Live Caption Languages</span>
+                <span><strong>200</strong> Live Caption Languages</span>
               </div>
             </div>
             <Demo placement="hero" />
@@ -441,8 +440,8 @@ export default function ChurchTranslationPage() {
                 <li>
                   <span className={styles.challengeIconGood} aria-hidden="true">✓</span>
                   <div>
-                    <strong>90+ Voice &amp; 180+ Caption Languages Simultaneously</strong>
-                    Broadcast spoken AI voice translations in 90+ languages and live real-time captions in 180+ languages—all simultaneously from one speech feed.
+                    <strong>90 Voice &amp; 200 Caption Languages Simultaneously</strong>
+                    Broadcast spoken AI voice translations in 90 languages and live real-time captions in 200 languages—all simultaneously from one speech feed.
                   </div>
                 </li>
                 <li>
@@ -464,7 +463,7 @@ export default function ChurchTranslationPage() {
               <div className={styles.useCasesIntro}>
                 <h2 id="usecases-title">Church Translation Use Cases</h2>
                 <p>
-                  From Sunday morning preaching to midweek discipleship and community outreach, Exbabel adapts to every worship format and ministry gathering across your calendar with 90+ voice languages and 180+ caption languages.
+                  From Sunday morning preaching to midweek discipleship and community outreach, Exbabel adapts to every worship format and ministry gathering across your calendar with 90 voice languages and 200 caption languages.
                 </p>
                 <ul className={styles.useCasesItems}>
                   <li className={styles.useCaseItem}>

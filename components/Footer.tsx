@@ -6,7 +6,7 @@ import { comparisons, comparisonHref } from "@/lib/comparisons";
 
 export default function Footer() {
   const links = {
-    Product: ["Features", "Pricing", "API", "Enterprise"],
+    Product: ["Features", "Church Translation", "Pricing", "API", "Enterprise"],
     Company: ["About", "Careers", "Press", "Partners"],
     Resources: ["Blog", "Documentation", "Lab Benchmarks", "Support", "Community"],
     Legal: ["Privacy", "Terms", "Security", "Compliance"],
@@ -14,6 +14,7 @@ export default function Footer() {
 
   // Map specific items to their real routes
   const linkHrefs: Record<string, string> = {
+    "Church Translation": "/solutions/church-translation/",
     Features: "/how-it-works",
     Pricing: "/pricing/",
     API: "/demo",

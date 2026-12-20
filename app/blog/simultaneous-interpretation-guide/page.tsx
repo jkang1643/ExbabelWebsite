@@ -1230,7 +1230,7 @@ export default function SimultaneousInterpretationGuideArticle() {
                   Stream Live Event Interpretation to Every Smartphone
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
-                  Zero booth rentals. Zero receiver distribution or headset loss. Attendees scan a QR code from their seats to hear crystal-clear translated audio and follow synchronized captions in 180+ languages on their personal devices.
+                  Zero booth rentals. Zero receiver distribution or headset loss. Attendees scan a QR code from their seats to hear translated audio in 90 languages and follow captions in 200 languages on their personal devices.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-4">
                   <Link

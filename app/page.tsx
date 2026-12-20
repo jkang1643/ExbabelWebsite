@@ -26,14 +26,14 @@ const CookiesPopup = dynamic(() => import("@/components/CookiesPopup"));
 
 export const metadata: Metadata = {
   title: {
-    absolute: "AI Church Translation System & Live Captions | Exbabel",
+    absolute: "Live AI Translation for Churches & Events | Exbabel",
   },
   description:
-    "Live AI church translation with unlimited simultaneous languages. Deliver translated audio and captions to congregants on their own phones.",
+    "Translate sermons, conferences and live events with Exbabel. Scan a QR code for audio in 90 languages or captions in 200 languages on your phone.",
   alternates: { canonical: "https://www.exbabel.com/" },
   openGraph: {
-    title: "AI Church Translation System & Live Captions | Exbabel",
-    description: "Live AI church translation with unlimited simultaneous languages. Deliver translated audio and captions to congregants on their own phones.",
+    title: "Live AI Translation for Churches & Events | Exbabel",
+    description: "Translate sermons, conferences and live events with Exbabel. Scan a QR code for audio in 90 languages or captions in 200 languages on your phone.",
     url: "https://www.exbabel.com/",
   },
 };

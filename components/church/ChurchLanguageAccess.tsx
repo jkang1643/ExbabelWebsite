@@ -31,12 +31,12 @@ export default function ChurchLanguageAccess() {
           </div>
           <div className={styles.outputHeadingRow}>
             <h3>Translated audio</h3>
-            <span className={styles.langCountBadge}>🎙️ 90+ Voice Languages</span>
+            <span className={styles.langCountBadge}>🎙️ 90 Voice Languages</span>
           </div>
           <p>
             Listen while looking toward the speaker. Attendees press play
             and use headphones to hear natural, expressive AI voice translations
-            in 90+ supported spoken languages. WebRTC streaming ensures
+            in 90 supported spoken languages. WebRTC streaming ensures
             low latency so translated audio stays synchronized with the live sermon.
           </p>
         </article>
@@ -52,11 +52,11 @@ export default function ChurchLanguageAccess() {
           </div>
           <div className={styles.outputHeadingRow}>
             <h3>Written captions</h3>
-            <span className={styles.langCountBadge}>📝 180+ Caption Languages</span>
+            <span className={styles.langCountBadge}>📝 200 Caption Languages</span>
           </div>
           <p>
             Read the spoken message in real time on any smartphone, tablet,
-            or sanctuary display across 180+ supported languages and regional
+            or sanctuary display across 200 supported languages and regional
             dialects. High-contrast live captions give every visitor immediate,
             word-for-word visual clarity without requiring an app download.
           </p>

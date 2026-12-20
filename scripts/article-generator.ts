@@ -33,7 +33,7 @@ const openai = new OpenAI({
 
 const EXBABEL_CONTEXT = `
 Exbabel (exbabel.com) is an AI-powered real-time translation and captioning SaaS platform designed specifically for churches, ministries, and live events. 
-It supports 180+ languages, uses a context-aware AI engine (trained on theological phrases and Bible verses), and requires no app downloads—attendees simply scan a QR code to listen to translated audio or read live captions on their phones.
+It supports 90 voice languages and 200 caption languages, uses a context-aware AI engine (trained on theological phrases and Bible verses), and requires no app downloads—attendees simply scan a QR code to listen to translated audio or read live captions on their phones.
 Key selling points: sub-second (<0.8s) audio latency, $24-$99/mo affordability, zero receiver hardware, speech-to-speech voice cloning, and easy integration with soundboards, OBS, and ProPresenter 7.
 `;
 

@@ -198,8 +198,8 @@ export default function SolutionPage({ solution }: { solution: Solution }) {
             <h1 id="solution-title">{solution.h1} <span>{solution.h1Accent}</span></h1>
             <p className={styles.lead}>{solution.lead}</p>
             <div className={styles.languageStrip}>
-              <span><strong>90+</strong> spoken voice languages</span>
-              <span><strong>180+</strong> live caption languages</span>
+              <span><strong>90</strong> voice languages</span>
+              <span><strong>200</strong> live caption languages</span>
             </div>
             <Link className={styles.cta} href="/demo/">Book a demo <span aria-hidden="true">↗</span></Link>
             <p className={styles.heroNote}>{solution.heroNote}</p>

@@ -15,6 +15,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "Bytespider", allow: "/" },
       { userAgent: "CCBot", allow: "/" },
     ],
-    sitemap: "https://exbabel.com/sitemap.xml",
+    sitemap: "https://www.exbabel.com/sitemap.xml",
   };
 }

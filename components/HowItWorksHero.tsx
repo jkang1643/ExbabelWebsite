@@ -75,7 +75,7 @@ export default function HowItWorksHero() {
             <div className="bg-white/10 rounded-2xl p-5 border border-white/10 text-left relative group hover:border-purple-400/50 transition-colors">
               <span className="text-[10px] font-black uppercase text-purple-300 tracking-wider block mb-1">Step 3 — Output</span>
               <h4 className="text-base font-bold text-white mb-1">Multilingual Audience</h4>
-              <p className="text-xs text-slate-300">180+ Languages to Phone &amp; Screens</p>
+              <p className="text-xs text-slate-300">200 Caption Languages to Phone &amp; Screens</p>
             </div>
           </div>
 
