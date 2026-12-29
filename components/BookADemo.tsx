@@ -210,7 +210,7 @@ export default function BookADemo() {
                     className="w-full md:w-auto inline-block px-12 py-4 bg-primary text-white text-lg font-extrabold rounded-full hover:shadow-[0_8px_30px_rgba(79,70,229,0.4)] transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-70 shadow-xl"
                     style={{ fontFamily: 'var(--font-sora), sans-serif' }}
                   >
-                    {isSubmitting ? "Processing..." : "Request a call →"}
+                    {isSubmitting ? "Processing..." : "Submit"}
                   </button>
                 </div>
               </motion.form>
