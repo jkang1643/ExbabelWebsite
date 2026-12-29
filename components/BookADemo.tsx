@@ -38,31 +38,37 @@ export default function BookADemo() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [leadId, setLeadId] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
-    setIsSubmitting(false);
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    try {
+      const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.exbabel.com";
+      const response = await fetch(`${baseUrl}/api/demo-request`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formState),
+      });
+      if (!response.ok) throw new Error(`Consultation request failed (${response.status})`);
+      const result = await response.json();
+      if (!result.leadId) throw new Error("Missing consultation ID");
+      setLeadId(result.leadId);
+    } catch (err) {
+      setError("We couldn’t confirm your request. Please try again.");
+      capturePostHogException(err);
+      return;
+    } finally {
+      setIsSubmitting(false);
+    }
     setIsSubmitted(true);
-
     capturePostHogEvent("demo_form_submitted", {
       role: formState.role,
       church_size: formState.churchSize,
       has_phone_number: Boolean(formState.phoneNumber.trim()),
     });
-
-    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.exbabel.com";
-    if (baseUrl) {
-      fetch(`${baseUrl}/api/demo-request`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formState),
-      }).catch((err) => {
-        capturePostHogException(err);
-        console.warn("Lead API unreachable:", err);
-      });
-    }
   };
 
   const handleEventScheduled = () => {
@@ -77,7 +83,7 @@ export default function BookADemo() {
       fetch(`${baseUrl}/api/demo-request`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: formState.email, status: "scheduled" }),
+        body: JSON.stringify({ leadId, status: "scheduled" }),
       }).catch((e) => {
         capturePostHogException(e);
         console.warn("Failed to tag lead on API:", e);
@@ -96,7 +102,7 @@ export default function BookADemo() {
             whileInView={{ y: 0 }} viewport={{ once: true, margin: "-100px" }}
             style={{ fontFamily: 'var(--font-sora), sans-serif' }}
           >
-            See Exbabel in Action
+            {isSubmitted ? "Your consultation" : "Book a consultation"}
           </motion.h2>
           <motion.p 
             className="text-lg text-gray-600 max-w-2xl mx-auto font-medium"
@@ -105,7 +111,7 @@ export default function BookADemo() {
             transition={{ delay: 0.1 }}
             style={{ fontFamily: 'var(--font-sora), sans-serif' }}
           >
-            Book a 15-minute live demo and see how your church can provide real-time translation and captions in minutes.
+            {!isSubmitted && <>Request a call about live translation for your church. You can also choose a time for a 15-minute demo on the next page.</>}
           </motion.p>
         </div>
 
@@ -158,8 +164,13 @@ export default function BookADemo() {
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="email" className="block text-sm font-bold text-gray-700">Email *</label>
-                  <input required type="email" id="email" name="email" value={formState.email} onChange={handleChange} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none text-gray-900" />
+                  <label htmlFor="phoneNumber" className="block text-sm font-bold text-gray-700">Phone number *</label>
+                  <input required type="tel" autoComplete="tel" pattern={String.raw`\+?(?:[ .\(\)\-]*[0-9]){7,15}[ .\(\)\-]*`} title="Enter a phone number with 7 to 15 digits" id="phoneNumber" name="phoneNumber" value={formState.phoneNumber} onChange={handleChange} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none text-gray-900" />
+                </div>
+
+                <div className="space-y-2">
+                  <label htmlFor="email" className="block text-sm font-bold text-gray-700">Email (optional)</label>
+                  <input autoComplete="email" type="email" id="email" name="email" value={formState.email} onChange={handleChange} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none text-gray-900" />
                 </div>
 
                 <div className="space-y-2">
@@ -190,12 +201,7 @@ export default function BookADemo() {
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <label htmlFor="phoneNumber" className="block text-sm font-bold text-gray-700">Phone Number (optional)</label>
-                  <input type="tel" id="phoneNumber" name="phoneNumber" value={formState.phoneNumber} onChange={handleChange} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none text-gray-900" />
-                </div>
-
-                {error && <div className="text-red-500 text-sm font-medium">{error}</div>}
+                {error && <div role="alert" className="text-red-500 text-sm font-medium">{error}</div>}
 
                 <div className="pt-6 text-center">
                   <button 
@@ -204,7 +210,7 @@ export default function BookADemo() {
                     className="w-full md:w-auto inline-block px-12 py-4 bg-primary text-white text-lg font-extrabold rounded-full hover:shadow-[0_8px_30px_rgba(79,70,229,0.4)] transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-70 shadow-xl"
                     style={{ fontFamily: 'var(--font-sora), sans-serif' }}
                   >
-                    {isSubmitting ? "Processing..." : "Continue to Schedule →"}
+                    {isSubmitting ? "Processing..." : "Request a call →"}
                   </button>
                 </div>
               </motion.form>
@@ -219,8 +225,9 @@ export default function BookADemo() {
                 className="w-full"
               >
                 <div className="text-center mb-6">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Pick a Time</h3>
-                  <p className="text-gray-600">Select a convenient time for your 15-minute demo.</p>
+                  <h3 tabIndex={-1} ref={heading => heading?.focus()} className="scroll-mt-28 text-2xl font-bold text-gray-900 mb-2">Call request received</h3>
+                  <p className="text-gray-600">We’ll call you at <strong>{formState.phoneNumber}</strong>. No further action is needed.</p>
+                  <p className="mt-6 font-semibold text-gray-900">Prefer a specific time? Book a 15-minute demo below.</p>
                 </div>
                 <CalendlyDemoScheduler 
                   prefillName={`${formState.firstName.trim()} ${formState.lastName.trim()}`.trim()} 
@@ -244,7 +251,7 @@ export default function BookADemo() {
                 </div>
                 <h3 className="text-3xl font-black text-gray-900 mb-4" style={{ fontFamily: 'var(--font-sora), sans-serif' }}>Demo Scheduled Successfully</h3>
                 <p className="text-lg text-gray-600 max-w-lg mx-auto leading-relaxed">
-                  Thank you for scheduling a demo with Exbabel. We&apos;ve sent a confirmation email and look forward to showing you how Exbabel can help your church provide live translation and captions.
+                  Thank you for scheduling a demo with Exbabel. We look forward to showing you how Exbabel can help your church provide live translation and captions.
                 </p>
               </motion.div>
             )}
