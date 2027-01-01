@@ -98,6 +98,8 @@ const FAQS = [
     answer:
       "Yes, modern platforms support concurrent delivery. With Exbabel, listeners can stream real-time AI audio through earbuds while following synchronized live translated captions on their mobile screen. Offering both modalities accommodates noisy conference halls, visual learners, and attendees with hearing impairments.",
   },
+  { question: "How much does event interpretation cost for a multi-room conference?", answer: "There is no universal rate. Add the actual active hours for each room, count required target languages, and request written quotes for interpreter staffing, equipment, platform access, setup, and support. Compare the same agenda and deliverables across providers." },
+  { question: "Can an event translator operate without a physical booth?", answer: "Yes. Remote simultaneous interpretation uses human interpreters connected through an online production workflow; AI event translation uses software to generate translated audio and captions. Both need a clean stage feed, a tested network and a clear backup plan." },
 ];
 
 /* ─── Inline CTA Component ────────────────────────────────────────────────── */
@@ -692,6 +694,7 @@ export default function SimultaneousInterpretationGuideArticle() {
               <h2 id="pricing-and-cost-factors">
                 Pricing and Cost Factors: Building Your Budget
               </h2>
+              <p><strong>Calculate interpretation costs by room and language.</strong> Start with the agenda, not the event duration. A two-hour keynote plus three one-hour concurrent breakouts adds up to five room-hours. If all five room-hours need two target languages, a per-language-hour quote covers ten language-hours. Also ask for preparation, minimum bookings, equipment, technicians, travel, and rehearsal charges. Use the <Link href="/tools/translation-cost-calculator/">translation cost calculator</Link> to compare quotes on the same inputs.</p>
               <p>
                 No honest universal price quote exists for simultaneous interpretation. Total expenditure depends on human staffing, hardware logistics, and software volume. Use the itemized framework below to evaluate bids.
               </p>
