@@ -232,6 +232,10 @@ export const HOME_FAQ_DATA: { question: string; answer: string }[] = [
     answer:
       "No. Attendees never need to download an app from the App Store or Google Play, and never need to register an account or provide an email. The listener interface runs entirely inside modern mobile web browsers (Safari, Chrome, Firefox, Edge) via instant QR code access.",
   },
+  { question: "How can a church start live translation for Sunday services?", answer: "Send a clean pastor microphone or mixer feed to a connected computer, select the source and target languages in Exbabel, and share the listener QR code. Rehearse with a fluent listener on a separate phone before Sunday, including audio and captions." },
+  { question: "Can AI translation for churches cover multiple languages in the same service?", answer: "Yes. Exbabel church plans support simultaneous available target languages in one broadcast. Congregants choose their language independently. Check the language directory for available voice and caption output and test your priority languages in advance." },
+  { question: "What should a church AV team do if live translation stops?", answer: "Check the host microphone and network, verify the session is still active, and help listeners rejoin the correct link. Keep a bilingual volunteer, translated notes, or another accessible backup available for an interruption." },
+  { question: "How can churches evaluate a church translation system before buying?", answer: "Run a rehearsal with the actual soundboard, sermon content, worshippers' devices and priority languages. Measure comprehension and delay, check Scripture references, compare pricing by broadcast hours and decide how to serve people without phones." },
 ];
 
 // ─── Helper: Shared publisher object ────────────────────────────────────────────
