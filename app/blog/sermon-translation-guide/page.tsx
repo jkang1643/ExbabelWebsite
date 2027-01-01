@@ -93,6 +93,9 @@ const FAQS = [
     answer:
       "Check the listener's phone volume and verify they tapped the screen to satisfy browser media autoplay permissions. Next, reload the listener web page and reselect the language. If audio remains unresponsive, keep live captions running on the phone or sanctuary screen and direct worshippers needing audio assistance to a bilingual usher.",
   },
+  { question: "How can I translate my sermon into Spanish in real time?", answer: "Connect a clean sermon microphone feed to a computer running live translation software, set the source language and Spanish as a target, then share the listener QR code. Test spoken Spanish and captions with a fluent listener using the pastor's normal speaking pace before Sunday." },
+  { question: "What is the difference between live sermon translation and translating a recorded sermon?", answer: "Live translation delivers speech or captions during the service with a short delay; recorded sermon translation happens after the recording and can be edited before publication. Use live tools for attendance and a reviewed translation for a permanent archive." },
+  { question: "Can a live sermon translator cover announcements and Bible readings too?", answer: "Yes, when those spoken segments reach the clean audio feed. Verify source language changes, names and Scripture references during rehearsal. Music, overlapping speech and room noise can reduce recognition quality." },
 ];
 
 /* ─── Inline CTA Component ────────────────────────────────────────────────── */
@@ -635,6 +638,7 @@ export default function SermonTranslationGuideArticle() {
               <h2 id="step-4-rehearse-before-sunday">
                 Step 4: Rehearse Before Sunday (5-Minute Test)
               </h2>
+              <p><strong>A Sunday rehearsal for live sermon translation.</strong> Ask a bilingual volunteer to listen from the back of the sanctuary while a pastor reads a short Bible passage, then speaks naturally for several minutes without pausing. Check proper nouns, verse numbers, negation, audible delay and whether the listener can rejoin after changing networks. If the translation is unclear, correct the source audio or terminology before inviting the congregation to use it.</p>
               <p>
                 A quick five-minute rehearsal separates confident worship from Sunday morning panic. Run this standardized six-step protocol during your midweek tech check:
               </p>

@@ -8,7 +8,7 @@ export default function Footer() {
   const links = {
     Product: ["Features", "Church Translation", "Pricing", "API", "Enterprise"],
     Company: ["About", "Careers", "Press", "Partners"],
-    Resources: ["Blog", "Documentation", "Lab Benchmarks", "Support", "Community"],
+    Resources: ["Blog", "Translation FAQ", "Translation Cost Calculator", "Documentation", "Lab Benchmarks", "Support", "Community"],
     Legal: ["Privacy", "Terms", "Security", "Compliance"],
   };
 
@@ -31,6 +31,8 @@ export default function Footer() {
     Security: "/privacy",
     Compliance: "/terms",
     Blog: "/blog",
+    "Translation FAQ": "/faq/",
+    "Translation Cost Calculator": "/tools/translation-cost-calculator/",
     "Exbabel Research": "/research/",
   };
 

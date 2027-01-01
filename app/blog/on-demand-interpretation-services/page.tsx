@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import BlogSubNav from "@/components/blog/BlogSubNav";
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 import BlogPostingSchema from "@/components/schema/BlogPostingSchema";
+import FAQSchema from "@/components/schema/FAQSchema";
 import { getPostBySlug } from "@/lib/blog";
 import EditorialCollageThumbnail from "@/components/blog/EditorialCollageThumbnail";
 
@@ -17,6 +18,11 @@ const CookiesPopup = dynamic(() => import("@/components/CookiesPopup"), {
 });
 
 const post = getPostBySlug("on-demand-interpretation-services")!;
+
+const FAQS = [
+  { question: "Is it cheaper to hire interpreters or use AI translation for a one-day event?", answer: "AI may cost less when several languages need routine coverage, but the comparison depends on minimum bookings, rooms, languages, platform terms and support. Request itemized quotes and use qualified human interpreters where legal, medical, diplomatic or other high-risk communication demands them." },
+  { question: "How can I budget on-demand interpretation for a short event?", answer: "Sum room-hours and target languages across the schedule. Compare each quote's hourly or package model, add setup and support, and include a contingency for changes to the agenda. Ask whether unused hours expire or can be reused." },
+];
 
 export const metadata: Metadata = {
   title: post.seoTitle,
@@ -58,6 +64,7 @@ const TOC = [
   { id: "real-use-cases", label: "Real Use Cases" },
   { id: "evaluation-checklist", label: "Provider Evaluation Checklist" },
   { id: "180-plus-language-support", label: "Why 90 Voice Languages Matter" },
+  { id: "faqs", label: "Frequently Asked Questions" },
   { id: "conclusion", label: "Conclusion" },
 ];
 
@@ -134,6 +141,7 @@ export default function OnDemandInterpretationArticle() {
         author={post.author}
         wordCount={post.wordCount}
       />
+      <FAQSchema faqs={FAQS} />
 
       <main className="min-h-screen bg-white">
         <Navbar />
@@ -484,6 +492,7 @@ export default function OnDemandInterpretationArticle() {
               <h2 id="ai-vs-human-interpreters">
                 AI Interpretation vs. Human Interpreters: An Honest Comparison
               </h2>
+              <p><strong>Cost comparison for a one-day event.</strong> For a one-day event, request both a professional interpretation quote and an AI translation quote using the same agenda. Include minimum billable time, number of interpreters and languages, preparation, equipment, platform fees, rehearsals and support. A hybrid plan can reserve human interpretation for sensitive sessions and use AI for suitable routine tracks. The least expensive option is not necessarily the most appropriate. Use the <Link href="/tools/translation-cost-calculator/">translation cost calculator</Link> to compare quotes on the same inputs.</p>
               <p>
                 The industry conversation often frames this as a binary choice: AI
                 versus humans, with one side destined to win. The reality is more
@@ -795,6 +804,8 @@ export default function OnDemandInterpretationArticle() {
               </p>
 
               {/* ── Section 9 ────────────────────────────────────────── */}
+              <h2 id="faqs">Frequently Asked Questions</h2>
+              {FAQS.map((faq) => (<div key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></div>))}
               <h2 id="conclusion">
                 Conclusion: The Future of Event Interpretation Is On-Demand and
                 AI-Powered
