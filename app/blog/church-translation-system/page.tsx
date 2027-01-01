@@ -354,7 +354,7 @@ export default function ChurchTranslationSystemArticle() {
               <h2 id="how-exbabel-ai-church-translation-works">
                 How Exbabel AI Church Translation Works
               </h2>
-              <p><strong>Real-time church translation in practice.</strong> A real-time church translation system normally has three parts: a source audio feed, an interpretation or translation engine, and a listener distribution method. On Sunday, the AV volunteer sends the pastor's audio to the host, starts the session and displays the join link. Each worshipper selects an available language, reads captions or listens privately. Verify the complete path with a second device before the service begins.</p>
+              <p><strong>Real-time church translation in practice.</strong> A real-time church translation system normally has three parts: a source audio feed, an interpretation or translation engine, and a listener distribution method. On Sunday, the AV volunteer sends the pastor&apos;s audio to the host, starts the session and displays the join link. Each worshipper selects an available language, reads captions or listens privately. Verify the complete path with a second device before the service begins.</p>
               <p>
                 Exbabel uses{" "}
                 <Link href="/how-it-works">real-time speech-to-speech translation</Link>:
@@ -687,7 +687,7 @@ export default function ChurchTranslationSystemArticle() {
               <p>A clear source microphone or mixer output, a connected host device with translation software, reliable internet, and a way to share attendee access. Have a volunteer monitor live output and keep a backup for anyone who cannot connect.</p>
 
               <h3>8. Can one church service be translated into several languages at once?</h3>
-              <p>Yes, if the selected platform supports simultaneous target languages. Exbabel's church plans offer unlimited simultaneous supported languages and count a live broadcast hour once; check supported audio and caption languages and current plan terms before launch.</p>
+              <p>Yes, if the selected platform supports simultaneous target languages. Exbabel&apos;s church plans offer unlimited simultaneous supported languages and count a live broadcast hour once; check supported audio and caption languages and current plan terms before launch.</p>
             </div>
 
             {/* ── Make Every Service Understandable ────────────────── */}
