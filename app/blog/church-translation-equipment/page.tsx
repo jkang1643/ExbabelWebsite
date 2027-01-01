@@ -92,6 +92,9 @@ const FAQS = [
     answer:
       "Use a three-year total ownership worksheet. Divide total upfront and recurring cost by the number of languages served, then divide by the average listeners using translation. Dedicated hardware costs scale with extra interpreters and physical receiver packs, whereas software costs scale with streaming hours and plan features.",
   },
+  { question: "What is the difference between church translation devices and translation software?", answer: "A church translation device receives or distributes sound over a dedicated channel. Translation software converts source speech into translated text or audio. You can use software with personal phones, or test a compatible audio output into an existing transmitter for listeners who need physical receivers." },
+  { question: "How many translation headsets and receivers does a church need?", answer: "Estimate the maximum number of simultaneous listeners who cannot use personal phones, then provide spare charged units. Verify the transmitter supports the required independent channels and that headsets, chargers and sanitization supplies are included." },
+  { question: "Can a church keep existing translation equipment when adding AI?", answer: "Often a compatible transmitter can receive a separate translated audio feed, but the routing depends on the console, player output, and transmitter inputs. Test it with the actual equipment before promising listeners a hardware channel." },
 ];
 
 /* ─── Inline CTA Component ────────────────────────────────────────────────── */
@@ -424,6 +427,7 @@ export default function ChurchTranslationEquipmentArticle() {
               <h2 id="hardware-options-and-where-they-work">
                 Hardware Options and Where They Work
               </h2>
+              <p><strong>Choose the right translation device for the church.</strong> A church translation device can mean a transmitter and receiver kit, an assisted-listening headset, or a phone running translation software. Confirm whether a kit includes the transmitter, matching receivers, headphones, charging equipment and a way to feed the interpreted audio. Size the receiver pool for expected listeners plus spares, not the total congregation. A hardware kit distributes an audio signal; it does not translate speech by itself. Use the <Link href="/tools/translation-cost-calculator/">translation cost calculator</Link> to compare quotes on the same inputs.</p>
               <p>
                 Three hardware delivery architectures dominate today: radio frequency (RF/UHF) kits, infrared (IR) installations, and networked phone-based systems. Each suits a radically different room layout, budget, and acoustic footprint. Match the physical architecture to your sanctuary before comparing brand names.
               </p>
