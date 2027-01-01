@@ -483,6 +483,7 @@ export default function ChurchInterpreterVsAiTranslationArticle() {
               <h2 id="translating-english-sermons-into-spanish">
                 Translating English Sermons Into Spanish and Other Languages
               </h2>
+              <p><strong>Compare automated and human-assisted Spanish translation.</strong> For a large service, give a fluent Spanish reviewer the same five-minute sermon excerpt from both the AI and interpreter workflows. Score meaning, Scripture references, names, tone, delay and omissions without knowing which output is which where practical. Then compare staffing, receiver availability, internet dependence and the cost of covering additional languages. Keep a bilingual person available for sensitive pastoral conversations and corrections.</p>
               <p>
                 Spanish church translation is the primary starting point for thousands of congregations across the
                 United States and the Americas. Consider a typical service with 25 to 50 Spanish-speaking worshippers:
@@ -749,6 +750,12 @@ export default function ChurchInterpreterVsAiTranslationArticle() {
                 Before Sunday morning, test audio isolation from the mixer, network stability in the back rows, QR code
                 accessibility, speech latency, target language selection, and volume levels on both iOS and Android devices.
               </p>
+
+              <h3>6. How can a church cover Sunday sermon translation without recruiting interpreters every week?</h3>
+              <p>A tested AI sermon translation workflow can cover routine spoken services, with an AV volunteer monitoring audio and listener access. Retain bilingual volunteers or human interpreters for pastoral care, sensitive teaching and backup when a system fails.</p>
+
+              <h3>7. How should a church compare automated Spanish translation against a human interpreter?</h3>
+              <p>Use the same sermon excerpt, fluent Spanish reviewers, and criteria for meaning, scriptural references, tone, latency and actual listener comprehension. Compare the results and recurring staffing requirements, not just the price or language count.</p>
             </div>
 
             {/* ── Conclusion Section ──────────────────────────────── */}
