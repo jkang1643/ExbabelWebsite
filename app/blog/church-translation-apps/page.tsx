@@ -91,6 +91,7 @@ const FAQS = [
     answer:
       "Yes. Hope Translator describes outputting live captions to a sanctuary screen through OBS or ProPresenter, and Exbabel allows synchronized captions and audio to run together or independently on attendee phones. This provides immediate visual access in reverberant sanctuaries or for hard-of-hearing members.",
   },
+  { question: "What is a church service translator app for the whole congregation?", answer: "It is a tool that delivers translated sermon audio or live captions to listeners during worship. A church-managed browser service can use the soundboard feed and a shared QR code, while personal translation apps typically capture sound through each visitor's own device." },
 ];
 
 /* ─── Inline CTA Component ────────────────────────────────────────────────── */
@@ -373,6 +374,7 @@ export default function ChurchTranslationAppsArticle() {
               <h2 id="what-people-mean-by-a-church-translation-app">
                 What People Mean by a Church Translation App
               </h2>
+              <p><strong>Personal translator apps versus church-managed services.</strong> A visitor can use a personal translator app that listens through the phone microphone, but crowd noise and distance from the pastor may reduce recognition quality. A church-managed service sends a clean soundboard feed to the translation platform and gives visitors a common joining link. For recurring services, compare those two workflows before choosing based on app store ratings alone.</p>
               <p>
                 Sellers use the word app for almost everything. That muddies the buying decision. Here are the three paths, defined by what a visitor actually has to do on a Sunday morning.
               </p>
