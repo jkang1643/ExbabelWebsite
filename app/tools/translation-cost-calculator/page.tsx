@@ -7,8 +7,8 @@ import TranslationCostCalculator from "@/components/TranslationCostCalculator";
 
 const canonical = "https://www.exbabel.com/tools/translation-cost-calculator/";
 export const metadata: Metadata = {
-  title: "Translation Cost Calculator: AI vs Human Interpreters | Exbabel",
-  description: "Free calculator for church and conference translation costs. Compare broadcast-hour pricing, language-hours and human interpreter quotes using your own event agenda.",
+  title: "Translation Cost Calculator: AI vs Human",
+  description: "Free church and event translation cost calculator. Compare broadcast-hour, language-hour and human interpreter quotes using your own agenda.",
   alternates: { canonical },
 };
 
