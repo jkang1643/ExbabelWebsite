@@ -7,8 +7,8 @@ import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 const canonical = "https://www.exbabel.com/faq/";
 export const metadata: Metadata = {
-  title: "Live AI Translation FAQ for Churches & Events | Exbabel",
-  description: "Direct answers to common questions about live sermon translation, church translation equipment, conference interpretation, pricing, accuracy, and multilingual access.",
+  title: "Live AI Translation FAQ for Churches & Events",
+  description: "Answers about live sermon translation, church AV equipment, event interpretation, pricing, accuracy, and multilingual access.",
   alternates: { canonical },
   openGraph: { title: "Live AI Translation FAQ | Exbabel", description: "Answers for church AV teams, pastors and conference organizers.", url: canonical, type: "website" },
 };
@@ -176,7 +176,7 @@ export default function TranslationFAQPage() {
         <header className="bg-slate-50 pt-32 pb-14 px-5 sm:px-8 border-b border-slate-200">
           <div className="max-w-5xl mx-auto">
             <p className="text-sm text-slate-500 mb-5"><Link href="/">Home</Link> / Translation FAQ</p>
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight max-w-3xl">Live translation, answered.</h1>
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight max-w-3xl">Live AI translation FAQ</h1>
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">Practical answers about live AI translation, church equipment, conference interpretation, cost and accuracy.</p>
             <p className="mt-3 text-sm text-slate-500">Exbabel Editorial Team · Updated January 1, 2027</p>
             <nav aria-label="FAQ topics" className="mt-7 flex flex-wrap gap-3">{groups.map(group => (
