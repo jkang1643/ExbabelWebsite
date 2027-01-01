@@ -147,20 +147,20 @@ export default function FAQ() {
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div
+                <div
                     id={panelId}
+                    hidden={!isOpen}
                     role="region"
                     aria-labelledby={headingId}
                     className="px-5 sm:px-6 pb-4 text-gray-700 text-xs sm:text-sm leading-relaxed border-t border-slate-100 pt-3 bg-slate-50/40"
                   >
                     {renderEnrichedAnswer(index, faq.answer)}
                   </div>
-                )}
               </div>
             );
           })}
         </div>
+        <p className="mt-6 text-center text-sm text-slate-600">More questions? <Link href="/faq/" className="font-semibold text-primary hover:underline">Explore the complete live translation FAQ</Link>.</p>
       </div>
     </section>
   );
