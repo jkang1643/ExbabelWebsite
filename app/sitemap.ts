@@ -20,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
+    { url: "https://www.exbabel.com/faq/", lastModified: new Date("2027-01-01"), changeFrequency: "monthly", priority: 0.8 },
+    { url: "https://www.exbabel.com/tools/translation-cost-calculator/", lastModified: new Date("2027-01-01"), changeFrequency: "monthly", priority: 0.7 },
     { url: "https://www.exbabel.com/unlimited-languages/", changeFrequency: "monthly", priority: 0.9 },
     { url: "https://www.exbabel.com/pricing/", changeFrequency: "monthly", priority: 0.9 },
     { url: "https://www.exbabel.com/solutions/church-translation/", changeFrequency: "monthly", priority: 0.9 },
