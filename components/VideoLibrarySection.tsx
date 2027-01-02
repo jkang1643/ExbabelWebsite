@@ -176,7 +176,10 @@ interface VideoCardProps {
 function VideoCard({ video, isActive, onMouseEnter, onFocus, onClick }: VideoCardProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const playTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-    const prefersReducedMotion = useReducedMotion();
+    const reduced = useReducedMotion();
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
+    const prefersReducedMotion = !mounted || reduced;
 
     // Handle Autoplay for active card
     useEffect(() => {
@@ -200,7 +203,7 @@ function VideoCard({ video, isActive, onMouseEnter, onFocus, onClick }: VideoCar
         return () => {
             if (playTimeoutRef.current) clearTimeout(playTimeoutRef.current);
         };
-    }, [isActive]);
+    }, [isActive, prefersReducedMotion, video.previewVideoSrc]);
 
     return (
         <motion.button

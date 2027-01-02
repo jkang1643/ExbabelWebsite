@@ -1,12 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import LatencyPipelineGraphic from "@/components/svg/LatencyPipelineGraphic";
 import ContinuousSpeechGraphic from "@/components/svg/ContinuousSpeechGraphic";
 import SignalProcessingGraphic from "@/components/svg/SignalProcessingGraphic";
 import { capturePostHogEvent } from "@/lib/posthog-client";
+
+const tabs = [
+    { id: "executive", label: "Executive summary" },
+    { id: "continuous", label: "Continuous speech lag" },
+    { id: "comparison", label: "Wordly vs Exbabel matrix" },
+    { id: "methodology", label: "Testing methodology" },
+    { id: "standards", label: "IEEE & ISO standards" },
+    { id: "faq", label: "GEO / AI answers (FAQ)" },
+    { id: "datasets", label: "Raw datasets & PDF" },
+  ];
 
 export default function LabTestClient() {
   const [activeTab, setActiveTab] = useState<string>("executive");
@@ -32,19 +42,23 @@ export default function LabTestClient() {
     setActiveTab(tabId);
     const elem = document.getElementById(tabId);
     if (elem) {
-      elem.scrollIntoView({ behavior: "smooth", block: "start" });
+      elem.scrollIntoView({ behavior: "auto", block: "start" });
     }
   };
 
-  const tabs = [
-    { id: "executive", label: "Executive summary" },
-    { id: "continuous", label: "Continuous speech lag" },
-    { id: "comparison", label: "Wordly vs Exbabel matrix" },
-    { id: "methodology", label: "Testing methodology" },
-    { id: "standards", label: "IEEE & ISO standards" },
-    { id: "faq", label: "GEO / AI answers (FAQ)" },
-    { id: "datasets", label: "Raw datasets & PDF" },
-  ];
+  useEffect(() => {
+    const sections = tabs.map(tab => document.getElementById(tab.id));
+    const update = () => {
+      let current = tabs[0].id;
+      for (const section of sections) {
+        if (section && section.getBoundingClientRect().top <= 115) current = section.id;
+      }
+      setActiveTab(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   const projections = [
     { duration: "6.82 s (Measured Trial)", wordly: "7.220 s", exbabel: "2.027 s", advantage: "3.6× Faster" },
@@ -428,6 +442,7 @@ export default function LabTestClient() {
               return (
                 <button
                   key={tab.id}
+                  aria-current={isActive ? "location" : undefined}
                   onClick={() => scrollToSection(tab.id)}
                   className={`px-4 py-2 rounded-full text-xs font-bold tracking-tight whitespace-nowrap transition-all ${
                     isActive

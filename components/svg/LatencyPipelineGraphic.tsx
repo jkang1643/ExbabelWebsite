@@ -2,7 +2,7 @@ import React from "react";
 
 export default function LatencyPipelineGraphic({ className = "" }: { className?: string }) {
   return (
-    <svg
+    <svg data-story="pipeline"
       viewBox="0 0 600 240"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

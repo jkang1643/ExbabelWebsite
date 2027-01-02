@@ -13,8 +13,8 @@ export default function LifestyleGallery() {
       <div className="layout-spine max-w-6xl mx-auto px-4 relative z-10">
         <div className="text-center mb-16 max-w-3xl mx-auto">
           <motion.h2
-            initial={{ y: 20 }}
-            whileInView={{ y: 0 }} viewport={{ once: true, margin: "-100px" }}
+            initial={{ y: 14 }}
+            whileInView={{ y: 0 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
             transition={{ duration: 0.6 }}
             className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 text-white"
             style={{ fontFamily: "var(--font-sora), sans-serif" }}
@@ -22,8 +22,8 @@ export default function LifestyleGallery() {
             Real Live Events &amp; Ministries
           </motion.h2>
           <motion.p
-            initial={{ y: 20 }}
-            whileInView={{ y: 0 }} viewport={{ once: true, margin: "-100px" }}
+            initial={{ y: 14 }}
+            whileInView={{ y: 0 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-slate-300 text-base md:text-lg font-medium"
           >
@@ -35,8 +35,8 @@ export default function LifestyleGallery() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Photo 1: Conference Auditorium Audience */}
           <motion.div
-            initial={{ scale: 0.95 }}
-            whileInView={{ scale: 1 }} viewport={{ once: true, margin: "-100px" }}
+            initial={{ scale: 0.975 }}
+            whileInView={{ scale: 1 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
             transition={{ duration: 0.6 }}
             className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/10 group aspect-[4/3]"
           >
@@ -59,8 +59,8 @@ export default function LifestyleGallery() {
 
           {/* Photo 2: Church Live Translation & Choir */}
           <motion.div
-            initial={{ scale: 0.95 }}
-            whileInView={{ scale: 1 }} viewport={{ once: true, margin: "-100px" }}
+            initial={{ scale: 0.975 }}
+            whileInView={{ scale: 1 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/10 group aspect-[4/3]"
           >

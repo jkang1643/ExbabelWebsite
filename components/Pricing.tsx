@@ -28,7 +28,7 @@ export default function Pricing({ surface = "church" }: { surface?: "church" | "
           </div>
 
           {/* Full-width 3-column pricing cards */}
-          <ul className={styles.pricingCards} aria-label="Exbabel packages for churches">
+          <ul data-story="plans" className={styles.pricingCards} aria-label="Exbabel packages for churches">
             {churchPricingPlans.map((plan, index) => (
               <li key={plan.id} className={`${styles.pricingCard}${plan.highlighted ? ` ${styles.pricingCardFeatured}` : ""}`} data-plan={plan.id}>
                 {plan.highlighted && <span className={styles.planBadge}>Most popular</span>}

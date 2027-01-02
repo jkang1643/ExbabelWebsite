@@ -220,7 +220,7 @@ export default function ChurchTranslationPage() {
               with people still part of the process.
             </p>
           </div>
-          <ul className={styles.benefitStrip}>
+          <ul data-story="sequence" className={styles.benefitStrip}>
             <li>
               <div className={styles.benefitImg}>
                 <Image

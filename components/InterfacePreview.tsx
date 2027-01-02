@@ -410,8 +410,8 @@ export default function InterfacePreview() {
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#F8F9FA] to-transparent pointer-events-none z-20" />
 
       <motion.div 
-        initial={{ scale: 0.95 }}
-        whileInView={{ scale: 1 }} viewport={{ once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "200px" }}
+        initial={{ scale: 0.975 }}
+        whileInView={{ scale: 1 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
         transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}
         className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none select-none md:ml-[-10%] ml-0"
       >
@@ -434,7 +434,7 @@ export default function InterfacePreview() {
             <motion.div 
               variants={containerVariants}
               initial="hidden"
-              whileInView="visible" viewport={{ once: true, margin: "-100px" }}
+              whileInView="visible" viewport={{ once: true, margin: "0px 0px -5% 0px" }}
               className="flex flex-col items-center md:items-start w-full"
             >
               <motion.div variants={itemVariants} className="relative mb-8">
@@ -469,8 +469,8 @@ export default function InterfacePreview() {
 
         <motion.div 
           initial={{ x: 40 }}
-          whileInView={{ x: 0 }} viewport={{ once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "200px" }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+          whileInView={{ x: 0 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+          transition={{ duration: 0.56, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           className="hidden md:flex w-[40%] h-full relative overflow-hidden mask-vertical-fade items-start gap-6 justify-end pr-4 pointer-events-none select-none"
         >
           {/* Column 1 (Scrolls Up) */}

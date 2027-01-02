@@ -9,7 +9,7 @@ function Wave({ output = false }: { output?: boolean }) {
                     (22 + 42 * Math.cos(i * 1.18 + (output ? 1 : 0)) ** 2);
                 const phase = (progress + (output ? 1 : 0)) / 2;
                 return (
-                    <rect key={i} x={i * 6.2 - 2} y={-height / 2} width="4.5" height={height} rx="2.25"
+                    <rect key={i} x={(i * 6.2 - 2).toFixed(1)} y={(-height / 2).toFixed(3)} width="4.5" height={height.toFixed(3)} rx="2.25"
                         fill="#394dfe" className={styles.bar}
                         style={{ animationDelay: (0.14 + phase * 0.72) + "s, " + (phase * 2 - 3) + "s" }} />
                 );

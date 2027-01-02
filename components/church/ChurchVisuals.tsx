@@ -519,12 +519,43 @@ const steps = [
 ];
 
 export function ServiceWorkflow() {
-  const [active, setActive] = useState(0);
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const stepsList = list.current;
+    if (!stepsList) return;
+    const desktop = matchMedia("(min-width: 701px) and (prefers-reduced-motion: no-preference)");
+    let frame = 0;
+    let lastIndex = -1;
+    function follow() {
+      frame = 0;
+      if (!stepsList || !desktop.matches) return;
+      const bounds = stepsList.getBoundingClientRect();
+      if (bounds.bottom < 0 || bounds.top > innerHeight) return;
+      const focusLine = innerHeight * .46;
+      const current = Array.from(stepsList.children).reduce(
+        (index, el, i) => el.getBoundingClientRect().top <= focusLine ? i : index, 0
+      );
+      // A manual selection holds until the reader crosses another step.
+      if (current !== lastIndex) {
+        lastIndex = current;
+        setActive(current);
+      }
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(follow); };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);  const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   return (
     <div className={s.workflow}>
-      <ol className={s.workflowSteps}>
+      <ol ref={list} className={s.workflowSteps}>
         {steps.map((step, i) => (
           <li key={step.title} data-active={active === i}>
             <h3 className={ready ? s.mobileStepTitle : s.staticStepTitle}>

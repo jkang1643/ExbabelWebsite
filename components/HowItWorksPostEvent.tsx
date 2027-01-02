@@ -48,9 +48,9 @@ export default function HowItWorksPostEvent() {
           {deliverables.map((item, index) => (
             <motion.div
               key={item.title}
-              initial={{ y: 20 }}
-              whileInView={{ y: 0 }} viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              initial={{ y: 14 }}
+              whileInView={{ y: 0 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+              transition={{ duration: 0.5, delay: index * 0.055 }}
               className="bg-slate-50 border border-slate-200/80 rounded-3xl p-8 shadow-md hover:shadow-xl transition-all"
             >
               <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-2xl mb-6">

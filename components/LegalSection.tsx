@@ -18,7 +18,7 @@ export default function LegalSection() {
       <div className="max-w-5xl mx-auto px-6 py-16 md:py-24">
         {/* Section eyebrow */}
         <motion.div
-          initial={{ y: 20 }}
+          initial={{ y: 14 }}
           whileInView={{ y: 0 }}
           transition={{ duration: 0.6 }}
          

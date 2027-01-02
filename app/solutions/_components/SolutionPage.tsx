@@ -147,7 +147,7 @@ function HeroPhoto({ solution }: { solution: Solution }) {
   const visual = heroVisuals[solution.kind];
   const event = solution.kind === "events";
   return (
-    <figure className={styles.heroPhotoFigure}>
+    <figure data-story="photo" className={styles.heroPhotoFigure}>
       <div className={styles.heroPhotoComposition} data-kind={solution.kind}>
         <img className={styles.heroPhoto} src={visual.src} alt={visual.alt} width="1586" height="1024" fetchPriority="high" />
         <div className={styles.heroPhotoShade} aria-hidden="true" />
@@ -234,14 +234,14 @@ export default function SolutionPage({ solution }: { solution: Solution }) {
         <section className={styles.workflow} aria-labelledby="workflow-title">
           <div className={styles.wrap}>
             <div className={styles.sectionHeading}><h2 id="workflow-title">{solution.workflow.title}</h2><p>{solution.workflow.lead}</p></div>
-            {solution.kind === "events" && <div className={styles.eventPath} role="img" aria-label="Speech travels from stage microphone through the hosted translation session to guests' own devices">
+            {solution.kind === "events" && <div data-story="signal" className={styles.eventPath} role="img" aria-label="Speech travels from stage microphone through the hosted translation session to guests' own devices">
               <div className={styles.pathNode}><span className={styles.pathIcon} aria-hidden="true">◉</span><strong>Stage audio</strong><small>Mic or clean mixer feed</small></div>
               <span className={styles.pathConnector} aria-hidden="true"><i /></span>
               <div className={styles.pathNode}><span className={styles.pathIcon} aria-hidden="true">≋</span><strong>Exbabel session</strong><small>Selected languages</small></div>
               <span className={styles.pathConnector} aria-hidden="true"><i /></span>
               <div className={styles.pathNode}><span className={styles.pathIcon} aria-hidden="true">▣</span><strong>Guest device</strong><small>Audio or live captions</small></div>
             </div>}
-            <ol className={styles.steps}>{solution.workflow.steps.map((step, index) => (
+            <ol data-story="path" className={styles.steps}>{solution.workflow.steps.map((step, index) => (
               <li key={step.title}><span className={styles.stepNumber}>{String(index + 1).padStart(2, "0")}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>
             ))}</ol>
           </div>

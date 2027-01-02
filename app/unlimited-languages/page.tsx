@@ -25,7 +25,7 @@ export default function UnlimitedLanguages() {
         <p className={styles.intro}>Say yes to the next family that walks through your doors. With Exbabel, a sermon heard in ten languages uses the same live hour as a sermon heard in one. Your church pays for broadcast time. Every supported language is included.</p>
         <div className={styles.actions}><a className={styles.primary} href={trial}>Start my 30-day trial</a><a className={styles.link} href="#service-example">Compare language costs ↓</a></div>
       </div>
-      <div className={styles.photo}><Image src="/photos/church/church-follow-sermon.jpg" alt="A listener following a church service" fill priority sizes="(min-width: 850px) 47vw, 100vw" /></div>
+      <div data-story="photo" className={styles.photo}><Image src="/photos/church/church-follow-sermon.jpg" alt="A listener following a church service" fill priority sizes="(min-width: 850px) 47vw, 100vw" /></div>
     </section>
     <section id="service-example" className={styles.math}>
       <div><h2>What does one more language cost?</h2>
@@ -41,7 +41,7 @@ export default function UnlimitedLanguages() {
     <section className={styles.evidence}>
       <h2>Compare what your church actually gets.</h2>
       <p className={styles.lede}>Start with three questions. Can everyone listen at once? Does another audio language use more billable time? Can someone choose captions instead? See how each provider handles simultaneous access and billing, then open the full comparison for audio, captions and listener features.</p>
-      <div className={styles.billingModels}>
+      <div data-story="sequence" className={styles.billingModels}>
         <article><h3>Exbabel</h3><p>Run every supported language together. One hour on air uses one live hour, even when listeners choose different languages.</p><Link className={styles.link} href="/pricing/">See included hours →</Link></article>
         <article><h3>Glossa</h3><p>Glossa meters translated time by language. For continuous translation, three languages running for an hour use three language-hours.</p><a className={styles.link} href={facts.glossa.features.billingUnit.source}>Read Glossa’s terms ↗</a></article>
         <article><h3>Polyglossia</h3><p>Speech is priced per language. Text bundles several languages, so check which outputs your congregation needs before budgeting.</p><a className={styles.link} href={facts.polyglossia.features.billingUnit.source}>Read Polyglossia’s terms ↗</a></article>

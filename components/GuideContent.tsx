@@ -15,7 +15,7 @@ interface GuideContentProps {
 export default function GuideContent({ slug, guide }: GuideContentProps) {
     return (
         <main className="min-h-screen bg-base-paper pt-28 pb-20">
-            <div className="layout-spine max-w-4xl mx-auto px-6">
+            <div className="layout-spine max-w-7xl mx-auto px-6">
                 {/* Navigation */}
                 <Link
                     href="/"
@@ -43,7 +43,7 @@ export default function GuideContent({ slug, guide }: GuideContentProps) {
                 </div>
 
                 {/* Content */}
-                <motion.div
+                <motion.div className="guide-lesson w-full"
                     initial={{ y: 20 }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.6 }}
@@ -68,7 +68,7 @@ export default function GuideContent({ slug, guide }: GuideContentProps) {
                     {/* Transcript / Instructions */}
                     <div className="bg-base-white rounded-aurora-xl p-8 shadow-sm border border-base-border">
                         <h2 className="text-2xl font-bold text-base-ink mb-6">Step-by-Step Instructions</h2>
-                        <div className="space-y-6">
+                        <div className="guide-transcript space-y-6">
                             {guide.transcript.map((step, index) => (
                                 <div key={index} className="flex gap-4 group">
                                     <div className="flex-shrink-0 w-16 text-sm font-mono text-base-muted/70 group-hover:text-primary transition-colors">

@@ -58,16 +58,16 @@ export default function EventsPageContent() {
           <EventsActions />
           <div className={s.proof}><span>Live audio + captions</span><span>No attendee app download</span></div>
         </motion.div><EventsInteractiveScene />
-      </section><div className={s.heroLanguageRail} aria-hidden="true"><span>One shared conversation</span><span>English</span><span>Español</span><span>Français</span><span>Português</span><span>Deutsch</span></div></div>
+      </section><div data-story="languages" className={s.heroLanguageRail} aria-hidden="true"><span>One shared conversation</span><span>English</span><span>Español</span><span>Français</span><span>Português</span><span>Deutsch</span></div></div>
       <div className={`${s.contexts} ${s.wrap}`} aria-label="Event types"><span>Built for the moments that bring us together</span><p>Conferences <b>·</b> Church gatherings <b>·</b> Workshops <b>·</b> Global teams</p></div>
       <section className={`${s.benefits} ${s.wrap}`} aria-labelledby="experience-title">
         <div className={s.sectionHead}><p className={s.eyebrow}>For everyone in the room</p><h2 id="experience-title" className={s['heading-2']}>From the stage<br />to their headphones</h2><p>Give guests a simple way to connect with what is being said, using the device they already carry.</p></div>
-        <div className={s.benefitGrid}>{benefits.map(([label, title, text]) => <article key={label}><span className={s.stepNumber}>{label}</span><h3 className={s['heading-5']}>{title}</h3><p>{text}</p></article>)}</div>
+        <div data-story="sequence" className={s.benefitGrid}>{benefits.map(([label, title, text]) => <article key={label}><span className={s.stepNumber}>{label}</span><h3 className={s['heading-5']}>{title}</h3><p>{text}</p></article>)}</div>
       </section>
       <section className={s.photoSection} aria-label="A shared event experience"><div className={s.wrap}><Tagline /><EventsMotionMedia /></div></section>
       <section id="how-it-works" className={`${s.workflow} ${s.wrap}`} aria-labelledby="workflow-title">
         <div className={s.sectionHead}><p className={s.eyebrow}>From planning to live</p><h2 id="workflow-title" className={s['heading-2']}>Prepare your room<br />before they arrive</h2><p>Set up the event, check your audio, and welcome your audience.</p></div>
-        <ol className={s.steps}>{steps.map(([title, text], index) => <li key={title}><span>0{index + 1}</span><div><h3 className={s['heading-5']}>{title}</h3><p>{text}</p></div></li>)}</ol>
+        <ol data-story="path" className={s.steps}>{steps.map(([title, text], index) => <li key={title}><span>0{index + 1}</span><div><h3 className={s['heading-5']}>{title}</h3><p>{text}</p></div></li>)}</ol>
       </section>
       <section className={s.operations} aria-labelledby="operations-title"><div className={`${s.wrap} ${s.operationsGrid}`}>
         <div><p className={s.eyebrow}>For the team behind the event</p><h2 id="operations-title" className={s['heading-2']}>Every room and session<br />in one workspace</h2><p>Keep the event organized while your crew focuses on the room.</p><div className={s.featureList}>{features.map(([title, text]) => <article key={title}><h3 className={s['title-1']}>{title}</h3><p>{text}</p></article>)}</div></div>

@@ -1,0 +1,127 @@
+/* Scroll-linked scenes enhance the laid-out page. All content is visible by default. */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 50%) {
+    .reading-progress {
+      position: fixed;
+      z-index: 1000;
+      inset: 0 0 auto;
+      height: 3px;
+      background: #3158ff;
+      pointer-events: none;
+      transform-origin: left;
+      animation: reading-position linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes reading-position { from { scale: 0 1; } to { scale: 1 1; } }
+
+    /* Stage the source, translation and audience in the order speech reaches them. */
+    [data-story] { view-timeline-name: --story; }
+    [data-story] > :nth-child(2) { --arrival: 9%; }
+    [data-story] > :nth-child(3) { --arrival: 16%; }
+    [data-story] > :nth-child(4) { --arrival: 21%; }
+    [data-story] > :nth-child(n+5) { --arrival: 24%; }
+    [data-story="sequence"] > *, [data-story="voices"] > * {
+      animation: story-lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 37%;
+    }
+    @keyframes story-lift {
+      from { translate: 0 42px; scale: .95; }
+      to { translate: 0; scale: 1; }
+    }
+    [data-story="path"] > li > :first-child,
+    [data-story="languages"] > span,
+    [data-story="signal"] > div {
+      animation: story-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    @keyframes story-arrival {
+      from { translate: 0 22px; scale: .85; opacity: .55; }
+      to { translate: 0; scale: 1; opacity: 1; }
+    }
+    [data-story="photo"] > img, [data-story="photo"] > div > img, main article > figure img {
+      animation: story-focus linear both;
+      animation-timeline: view();
+      animation-range: entry 5% exit 70%;
+    }
+    @keyframes story-focus {
+      from { clip-path: inset(6% 7% round 22px); }
+      44% { clip-path: inset(0 round 0); }
+      to { clip-path: inset(0 4% round 12px); }
+    }
+    [data-story="plans"] > li img {
+      animation: plan-unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    @keyframes plan-unfold { from { scale: .68; rotate: -12deg; } to { scale: 1; rotate: 0deg; } }
+    .setup-sequence > section > svg {
+      animation: diagram-focus linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    @keyframes diagram-focus {
+      from { scale: .86; translate: 0 44px; }
+      to { scale: 1; translate: 0; }
+    }
+
+    @media (min-width: 960px) {
+      [data-story="sequence"] > *, [data-story="languages"] > span,
+      [data-story="signal"] > div, [data-story="path"] > li > :first-child {
+        animation-timeline: --story;
+        animation-range: cover var(--arrival, 2%) cover calc(var(--arrival, 2%) + 21%);
+      }
+    }
+
+    @media (min-width: 960px) and (min-height: 720px) {
+      .setup-sequence > section {
+        position: sticky;
+        top: 12svh;
+        height: 77svh;
+        justify-content: center;
+        background: white;
+        border-top: 1px solid #d8e2fa;
+        box-shadow: 0 -20px 42px -34px #1225574a;
+        border-radius: 24px 24px 0 0;
+      }
+      .setup-sequence > section > svg { max-height: 44svh; }
+    }
+  }
+}
+
+/* Keep the playback controls in reach while the written instructions advance. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .guide-lesson {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    column-gap: 32px;
+    align-items: start;
+  }
+  .guide-lesson h1 { grid-column: 1 / -1; }
+  .guide-lesson > div:first-of-type { position: sticky; top: 100px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 50%) {
+    .guide-transcript > div > div {
+      animation: timestamp-focus linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes timestamp-focus {
+      0%, 100% { color: #59677e; }
+      33%, 66% { color: #234fdb; translate: 4px; }
+    }
+    [data-story="pipeline"] > g {
+      animation: explain-pipeline linear both;
+      animation-timeline: --story;
+      animation-range: entry 0% cover 34%;
+    }
+    [data-story="pipeline"] > g:nth-of-type(2) { animation-range: cover 12% cover 45%; }
+    @keyframes explain-pipeline {
+      from { translate: -15px; opacity: .4; }
+      to { translate: 0; opacity: 1; }
+    }
+  }
+}

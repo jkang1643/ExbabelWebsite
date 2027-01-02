@@ -55,7 +55,7 @@ export default function VendorFacts({ slug, name }: { slug: string; name: string
       <h2 className="mb-3 text-2xl font-bold tracking-tight">Pricing and usage examples</h2>
       <ServiceCosts slug={slug} name={name} />
       <p className="mb-4 text-sm leading-6 text-slate-600">Published prices and allowances are listed with their billing units. Confirm the current checkout terms for your location and usage.</p>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div data-story="sequence" className="grid gap-4 md:grid-cols-2">
         {([{ label: 'Exbabel', vendor: exbabel }, { label: name, vendor: competitor }]).map(({label, vendor}) => {
           const plans = vendor.pricing;
           return <div key={label} className="rounded-xl border border-slate-200 bg-white p-5">

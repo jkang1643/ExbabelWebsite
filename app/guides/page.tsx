@@ -22,7 +22,7 @@ export default function GuidesLandingPage() {
                     </p>
                 </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div data-story="sequence" className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                     {/* Listener Card */}
                     <Link href="/guides/listener" className="group">
                         <motion.div

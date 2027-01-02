@@ -69,9 +69,9 @@ export default function Features() {
                 {/* Header */}
                 <motion.div
                     className="text-editorial mb-20"
-                    initial={{ y: 30 }}
+                    initial={{ y: 14 }}
                     whileInView={{ y: 0 }}
-                    transition={{ duration: 0.8 }}
+                    transition={{ duration: 0.56 }}
                    
                 >
                     <div className="text-eyebrow mb-3 tracking-widest text-primary/80">POWERFUL FEATURES</div>
@@ -88,9 +88,9 @@ export default function Features() {
                     {features.map((feature, index) => (
                         <motion.div
                             key={index}
-                            initial={{ y: 20 }}
+                            initial={{ y: 14 }}
                             whileInView={{ y: 0 }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
+                            transition={{ duration: 0.5, delay: index * 0.055 }}
                            
                             className="group h-full"
                         >

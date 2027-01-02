@@ -192,9 +192,9 @@ export default function WordlyHowItWorks() {
           return (
             <motion.div
               key={step.number}
-              initial={{ y: 30 }}
-              whileInView={{ y: 0 }} viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7 }}
+              initial={{ y: 14 }}
+              whileInView={{ y: 0 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+              transition={{ duration: 0.56 }}
               className="bg-white border-2 border-slate-100 rounded-3xl p-8 md:p-12 shadow-xl hover:shadow-2xl transition-all relative overflow-hidden"
             >
               <div className={`grid grid-cols-1 lg:grid-cols-12 gap-10 items-center ${isEven ? "" : "lg:flex-row-reverse"}`}>

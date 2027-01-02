@@ -168,9 +168,9 @@ export default function CapabilitySwitcher() {
             <div className="layout-spine relative z-10">
                 <motion.div
                     className="text-center mb-16 md:mb-24 max-w-[800px] mx-auto"
-                    initial={{ y: 20 }}
+                    initial={{ y: 14 }}
                     whileInView={{ y: 0 }}
-                    transition={{ duration: 0.8 }}
+                    transition={{ duration: 0.56 }}
                    
                 >
                     <h2 className="text-3xl md:text-5xl font-extrabold mb-6 tracking-tight leading-tight text-base-content">

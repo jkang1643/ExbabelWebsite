@@ -47,7 +47,7 @@ export default function TrustBadges() {
             <div className="container mx-auto px-4">
                 <motion.div
                     className="flex flex-wrap justify-center items-center gap-8 md:gap-12"
-                    initial={{ y: 20 }}
+                    initial={{ y: 14 }}
                     whileInView={{ y: 0 }}
                     transition={{ duration: 0.6 }}
                    
@@ -55,9 +55,9 @@ export default function TrustBadges() {
                     {badges.map((badge, index) => (
                         <motion.div
                             key={index}
-                            initial={{ scale: 0.9 }}
+                            initial={{ scale: 0.975 }}
                             whileInView={{ scale: 1 }}
-                            transition={{ duration: 0.4, delay: index * 0.1 }}
+                            transition={{ duration: 0.4, delay: index * 0.055 }}
                            
                             className="flex items-center gap-3 group"
                         >

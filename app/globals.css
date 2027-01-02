@@ -1,20 +1,4 @@
 
-@media (max-width: 767px) {
-  .mobile-fade-up {
-    opacity: 0 !important;
-    transform: translateY(30px) !important;
-    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
-  }
-  .mobile-fade-up.is-in-view {
-    opacity: 1 !important;
-    transform: translateY(0) !important;
-  }
-}
-
-
-
-
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -586,4 +570,7 @@ body::after {
     font-size: clamp(36px, 8.5vw, 48px);
     line-height: 1.12;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
 }

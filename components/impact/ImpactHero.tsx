@@ -127,7 +127,7 @@ export default function ImpactHero() {
                 </motion.p>
 
                 {/* Stats Row — 4 stats */}
-                <div className="relative grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 max-w-6xl mx-auto">
+                <div data-story="sequence" className="relative grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 max-w-6xl mx-auto">
                     <StatCard
                         value={TOTAL_COUNTRIES}
                         suffix=""

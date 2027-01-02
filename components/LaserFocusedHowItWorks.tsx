@@ -91,7 +91,7 @@ export default function LaserFocusedHowItWorks() {
       </section>
 
       {/* ── STEPS ── */}
-      <div className="space-y-24 md:space-y-32">
+      <div className="setup-sequence space-y-24 md:space-y-32">
         {/* Step 1 */}
         <section className="layout-spine max-w-5xl mx-auto px-4">
           <div className="text-center mb-8">

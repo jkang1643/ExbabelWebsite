@@ -19,16 +19,16 @@ import SupportedPlatformsSection from '@/components/SupportedPlatformsSection';
 import { capturePostHogEvent } from '@/lib/posthog-client';
 
 const fadeInUp = {
-  initial: { opacity: 0, y: 40 },
+  initial: { opacity: 0, y: 14 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "300px" },
-  transition: { duration: 0.8, ease: "easeOut" }
+  viewport: { once: true, margin: "0px 0px -5% 0px" },
+  transition: { duration: 0.56, ease: "easeOut" }
 };
 
 const staggerContainer = {
   initial: { opacity: 0 },
   whileInView: { opacity: 1 },
-  viewport: { once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "300px" },
+  viewport: { once: true, margin: "0px 0px -5% 0px" },
   transition: { staggerChildren: 0.15 }
 };
 
@@ -50,7 +50,7 @@ export default function LiveTranslationPage() {
         <motion.div 
           className="flex-1 text-left space-y-6 layout-spine md:px-0 md:items-start text-center lg:text-left"
           initial="initial"
-          whileInView="whileInView" viewport={{ once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "300px" }}
+          whileInView="whileInView" viewport={{ once: true, margin: "0px 0px -5% 0px" }}
           variants={staggerContainer}
         >
           <h1 className="sr-only">Live Video Translation for Churches & Events</h1>
@@ -104,7 +104,7 @@ export default function LiveTranslationPage() {
         <motion.div 
           className="text-center mb-16 space-y-4 max-w-3xl mx-auto"
           initial="initial"
-          whileInView="whileInView" viewport={{ once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "300px" }}
+          whileInView="whileInView" viewport={{ once: true, margin: "0px 0px -5% 0px" }}
           variants={staggerContainer}
         >
           <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-base-content tracking-tight" style={{ fontFamily: 'var(--font-sora), sans-serif' }}>One Service. <LanguageClaim>Unlimited Languages</LanguageClaim>.</motion.h2>
@@ -119,9 +119,9 @@ export default function LiveTranslationPage() {
         {/* Interactive Graphic Showcase */}
         <motion.div 
           className="relative max-w-[900px] mx-auto rounded-3xl p-2 bg-white/50 backdrop-blur-md shadow-[0_32px_64px_-12px_rgba(0,0,0,0.15)] ring-1 ring-gray-900/5"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "300px" }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+          transition={{ duration: 0.56 }}
         >
           <DecorativeWisp className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[80%] w-[150vw] h-[150vh] -z-20 -rotate-12 opacity-80" colorPrimary="#FFD6E5" colorSecondary="#D6F5FF" delay={1} />
           <DecorativeWisp className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/4 w-[150vw] h-[150vh] -z-20 rotate-12 opacity-80" colorPrimary="#FFF7D1" colorSecondary="#EAD6FF" delay={3} />
@@ -138,7 +138,7 @@ export default function LiveTranslationPage() {
         <DecorativeWisp className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] w-[150vw] h-[150vh] -z-20 opacity-50 rotate-12" colorPrimary="#D6F5FF" colorSecondary="#EAD6FF" delay={1} />
         <DecorativeWisp className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[40%] w-[150vw] h-[150vh] -z-20 opacity-50 -rotate-12" colorPrimary="#FFD6E5" colorSecondary="#FFF7D1" delay={3} />
         
-        <motion.div className="text-center mb-16" initial="initial" whileInView="whileInView" viewport={{ once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "300px" }} variants={staggerContainer}>
+        <motion.div className="text-center mb-16" initial="initial" whileInView="whileInView" viewport={{ once: true, margin: "0px 0px -5% 0px" }} variants={staggerContainer}>
           <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl font-extrabold text-base-content mb-4 tracking-tight" style={{ fontFamily: 'var(--font-sora), sans-serif' }}>Why Churches Choose Exbabel</motion.h2>
           <motion.h3 variants={fadeInUp} className="text-2xl font-semibold text-primary">Reach More People Without Adding More Services</motion.h3>
         </motion.div>
@@ -146,7 +146,7 @@ export default function LiveTranslationPage() {
         <motion.div 
           className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
           initial="initial"
-          whileInView="whileInView" viewport={{ once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "300px" }}
+          whileInView="whileInView" viewport={{ once: true, margin: "0px 0px -5% 0px" }}
           variants={staggerContainer}
         >
           {[
@@ -173,7 +173,7 @@ export default function LiveTranslationPage() {
             className="flex justify-center order-2 lg:order-1 relative"
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.56 }}
           >
             <div className="absolute inset-0 bg-gradient-to-tr from-green-300/20 to-blue-300/20 blur-3xl -z-10 rounded-full" />
             <DecorativeWisp className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vw] h-[150vh] -z-20 -rotate-45 opacity-50" colorPrimary="#D6F5FF" colorSecondary="#EAD6FF" delay={4} />
@@ -182,7 +182,7 @@ export default function LiveTranslationPage() {
           <motion.div 
             className="space-y-12 order-1 lg:order-2"
             initial="initial"
-            whileInView="whileInView" viewport={{ once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "300px" }}
+            whileInView="whileInView" viewport={{ once: true, margin: "0px 0px -5% 0px" }}
             variants={staggerContainer}
           >
             <motion.div variants={fadeInUp}>
@@ -218,7 +218,7 @@ export default function LiveTranslationPage() {
 
         <motion.h2 
           className="text-4xl md:text-5xl font-extrabold text-base-content text-center mb-16 tracking-tight" style={{ fontFamily: 'var(--font-sora), sans-serif' }}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
         >
           Church Use Cases
@@ -226,7 +226,7 @@ export default function LiveTranslationPage() {
         <motion.div 
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24"
           initial="initial"
-          whileInView="whileInView" viewport={{ once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "300px" }}
+          whileInView="whileInView" viewport={{ once: true, margin: "0px 0px -5% 0px" }}
           variants={staggerContainer}
         >
           {[
@@ -248,9 +248,9 @@ export default function LiveTranslationPage() {
 
         <motion.div 
           className="max-w-4xl mx-auto"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.56 }}
         >
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-extrabold text-base-content mb-4 tracking-tight" style={{ fontFamily: 'var(--font-sora), sans-serif' }}>ROI Calculator</h2>
@@ -304,9 +304,9 @@ export default function LiveTranslationPage() {
 
         <motion.div
           className="max-w-4xl mx-auto"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.56 }}
         >
           <div className="text-center mb-14 space-y-4">
             <h2 className="text-4xl md:text-5xl font-extrabold text-base-content tracking-tight" style={{ fontFamily: 'var(--font-sora), sans-serif' }}>
@@ -421,7 +421,7 @@ export default function LiveTranslationPage() {
           <motion.div 
             className="space-y-12"
             initial="initial"
-            whileInView="whileInView" viewport={{ once: true, margin: typeof window !== 'undefined' && window.innerWidth < 768 ? "300px" : "300px" }}
+            whileInView="whileInView" viewport={{ once: true, margin: "0px 0px -5% 0px" }}
             variants={staggerContainer}
           >
             <motion.div variants={fadeInUp}>
@@ -444,7 +444,7 @@ export default function LiveTranslationPage() {
             className="flex justify-center relative"
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.56 }}
           >
             <div className="absolute inset-0 bg-gradient-to-bl from-purple-300/20 to-blue-300/20 blur-3xl -z-10 rounded-full" />
             <DecorativeWisp className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vw] h-[150vh] -z-20 rotate-12 opacity-60" colorPrimary="#FFD6E5" colorSecondary="#EAD6FF" delay={6} />
@@ -468,9 +468,9 @@ export default function LiveTranslationPage() {
         
         <motion.div 
           className="max-w-4xl mx-auto relative z-10 space-y-8"
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.975 }}
           whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.56 }}
         >
           <h2 className="text-5xl md:text-6xl font-extrabold text-white tracking-tight" style={{ fontFamily: 'var(--font-sora), sans-serif' }}>Ready to Reach More People?</h2>
           <h3 className="text-3xl font-bold text-blue-400">Speak Once. Be Heard Everywhere.</h3>

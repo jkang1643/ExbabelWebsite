@@ -143,7 +143,7 @@ export default function VoicesShowcase() {
                 </motion.div>
 
                 {/* Tier Cards Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div data-story="voices" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     {VOICE_TIERS.map((tier, idx) => (
                         <TierCard key={tier.name} tier={tier} index={idx} inView={inView} />
                     ))}

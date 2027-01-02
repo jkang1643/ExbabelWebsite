@@ -1,13 +1,14 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 export default function EsotericWallpaperKaleidoscope() {
   const { scrollY } = useScroll();
+  const reduced = useReducedMotion();
   
   // Create an interactive "motor" driven purely by the user's scroll depth.
-  // We map every 1000px of scrolling to a full 2PI cycle of the kaleidoscope.
-  const motor = useTransform(scrollY, (y) => (y / 1000) * Math.PI * 2);
+  // We map every 1800px of scrolling to a full 2PI cycle of the kaleidoscope.
+  const motor = useTransform(scrollY, (y) => reduced ? 0 : (y / 1800) * Math.PI * 2);
 
   // Transform 1: The inner elements (Sacred Alpha) orbit and spin
   const alphaY = useTransform(motor, (m) => -(250 + Math.sin(m * 2) * 80));

@@ -62,9 +62,9 @@ export default function Footer() {
       <div className="p-10 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.1fr_repeat(4,minmax(0,1fr))_minmax(0,2.5fr)] gap-8">
           <motion.nav
-            initial={{ y: 20 }}
+            initial={{ y: 14 }}
             whileInView={{ y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.56 }}
            
           >
             <h3 className="text-3xl font-bold mb-4 text-primary">
@@ -78,9 +78,9 @@ export default function Footer() {
           {Object.entries(links).map(([category, items], categoryIndex) => (
             <motion.nav
               key={category}
-              initial={{ y: 20 }}
+              initial={{ y: 14 }}
               whileInView={{ y: 0 }}
-              transition={{ duration: 0.8, delay: categoryIndex * 0.1 }}
+              transition={{ duration: 0.56, delay: categoryIndex * 0.1 }}
              
             >
               <h4 className="text-xs tracking-wider text-primary uppercase font-bold mb-3">{category}</h4>

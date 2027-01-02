@@ -216,7 +216,7 @@ export default function GlassmorphicHero() {
           <AnimatedHeadline enabled={mounted && reduceMotion === false} running={visible && !paused} />
         </div>
         <p className={styles.description}>
-          Speak in your language. Your audience can listen to live translated audio or read captions on their phones, without an app or special receiver.
+          Speak in your language. Everyone can scan a QR code to hear live translation or read captions on their phone. No app or special receiver needed.
         </p>
         <div className={styles.actions}>
           <Link href="/demo" className={styles.primary}>Book a Consultation <Arrow /></Link>

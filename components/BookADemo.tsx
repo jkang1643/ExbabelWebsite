@@ -98,16 +98,16 @@ export default function BookADemo() {
         <div className="text-center mb-12">
           <motion.h2 
             className="text-4xl md:text-5xl font-black mb-4 tracking-tight text-[#1d1c1d]"
-            initial={{ y: 20 }}
-            whileInView={{ y: 0 }} viewport={{ once: true, margin: "-100px" }}
+            initial={{ y: 14 }}
+            whileInView={{ y: 0 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
             style={{ fontFamily: 'var(--font-sora), sans-serif' }}
           >
             {isSubmitted ? "Your consultation" : "Book a consultation"}
           </motion.h2>
           <motion.p 
             className="text-lg text-gray-600 max-w-2xl mx-auto font-medium"
-            initial={{ y: 20 }}
-            whileInView={{ y: 0 }} viewport={{ once: true, margin: "-100px" }}
+            initial={{ y: 14 }}
+            whileInView={{ y: 0 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
             transition={{ delay: 0.1 }}
             style={{ fontFamily: 'var(--font-sora), sans-serif' }}
           >

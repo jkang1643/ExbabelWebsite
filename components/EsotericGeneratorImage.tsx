@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect, useRef } from "react";
 import { useImageVectorizer } from "@/hooks/useImageVectorizer";
-import { useScroll } from "framer-motion";
+import { useReducedMotion, useScroll } from "framer-motion";
 import {
   generateCalabiYauSurface,
   calabiYauToSVGPaths,
@@ -127,6 +127,7 @@ export default function EsotericGeneratorImage({ seed, imageUrl, isAnimated = fa
 
   const { paths: vectorizedPaths, loading } = useImageVectorizer(imageUrl || null);
   const { scrollY } = useScroll();
+  const reduced = useReducedMotion();
 
   // Load central singularity image if provided
   useEffect(() => {
@@ -268,7 +269,7 @@ export default function EsotericGeneratorImage({ seed, imageUrl, isAnimated = fa
 
     const render = () => {
       // 1. Damped spring inertia scroll interpolation
-      const targetM = (scrollY.get() / 800) * Math.PI * 2;
+      const targetM = reduced ? 0 : (scrollY.get() / 1400) * Math.PI * 2;
       currentM += (targetM - currentM) * 0.08; // smooth lerp multiplier
 
       // 2. Clear canvas
@@ -420,7 +421,7 @@ export default function EsotericGeneratorImage({ seed, imageUrl, isAnimated = fa
 
     animId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(animId);
-  }, [isMounted, coxeterPaths, coxeterVertices, ringCircles, globalScale, globalRotation, isAnimated, imageUrl, loading, imgElement, vectorizedPaths, scrollY]);
+  }, [isMounted, coxeterPaths, coxeterVertices, ringCircles, globalScale, globalRotation, isAnimated, imageUrl, loading, imgElement, vectorizedPaths, scrollY, reduced]);
 
   return (
     <div className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center opacity-90 mix-blend-screen pointer-events-none relative">

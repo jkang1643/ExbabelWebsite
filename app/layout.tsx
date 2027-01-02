@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import MobileScrollProvider from "@/components/MobileScrollProvider";
+import ScrollMotion from "@/components/ScrollMotion";
 import PostHogProvider from "@/components/PostHogProvider";
 import { Sora } from "next/font/google";
 import "./globals.css";
@@ -93,11 +93,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className={`${sora.variable} font-sans`} suppressHydrationWarning>
         <PostHogProvider>
-          <MobileScrollProvider />
           {/* Global JSON-LD schemas */}
           <OrganizationSchema />
           <WebsiteSchema />
-          {children}
+          <ScrollMotion>{children}</ScrollMotion>
           <Script id="hs-script-loader" strategy="lazyOnload" src="//js-na2.hs-scripts.com/245326184.js" />
         </PostHogProvider>
       </body>

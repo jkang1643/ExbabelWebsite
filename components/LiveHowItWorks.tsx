@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const fadeInUp = {
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 14 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
@@ -14,7 +14,7 @@ const staggerContainer = {
   initial: { opacity: 0 },
   whileInView: { opacity: 1 },
   viewport: { once: true },
-  transition: { staggerChildren: 0.12 }
+  transition: { staggerChildren: 0.065 }
 };
 
 const DEMO_LANGUAGES = [
@@ -88,7 +88,7 @@ export default function LiveHowItWorks() {
 
         {/* 3 Core Architecture Steps */}
         <motion.div
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch relative"
+          data-story="sequence" className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch relative"
           initial="initial"
           whileInView="whileInView"
           viewport={{ once: true }}

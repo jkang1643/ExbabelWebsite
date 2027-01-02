@@ -43,7 +43,7 @@ export default function ChurchTranslationIntro() {
 
   const viewport: MotionProps["viewport"] = {
     once: true,
-    margin: mounted && window.innerWidth < 768 ? "300px" : "100px",
+    margin: "0px 0px -5% 0px",
   };
 
   const features = [
@@ -63,9 +63,9 @@ export default function ChurchTranslationIntro() {
         {/* Animated Waveform Graphic at the top */}
         {mounted && (
           <motion.div 
-            initial={{ y: 20 }}
+            initial={{ y: 14 }}
             whileInView={{ y: 0 }} viewport={viewport}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.56 }}
             className="relative mb-5 h-12 w-full max-w-[240px] text-[#234fdb] md:mb-7"
           >
             <svg aria-hidden="true" viewBox="0 0 400 100" className="h-full w-full">
@@ -91,9 +91,9 @@ export default function ChurchTranslationIntro() {
         )}
 
         <motion.div 
-          initial={{ y: 20 }}
+          initial={{ y: 14 }}
           whileInView={{ y: 0 }} viewport={viewport}
-          transition={{ duration: 0.8, delay: 0.1 }}
+          transition={{ duration: 0.56, delay: 0.1 }}
           className="max-w-4xl"
         >
           <h2 id="church-translation-title" className="homepage-section-title mb-6 text-balance text-slate-900">
@@ -106,9 +106,9 @@ export default function ChurchTranslationIntro() {
         </motion.div>
 
         <motion.div 
-          initial={{ y: 20 }}
+          initial={{ y: 14 }}
           whileInView={{ y: 0 }} viewport={viewport}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.56, delay: 0.2 }}
           className="relative mb-12 w-full max-w-4xl md:mb-16"
         >
           <ul role="list" className="mx-auto grid max-w-3xl grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-3.5">
@@ -125,9 +125,9 @@ export default function ChurchTranslationIntro() {
         </motion.div>
 
         <motion.div
-          initial={{ scale: 0.95, y: 40 }}
+          initial={{ scale: 0.975, y: 14 }}
           whileInView={{ scale: 1, y: 0 }} viewport={viewport}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+          transition={{ duration: 0.56, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           className="w-full max-w-5xl mx-auto"
         >
           <div
