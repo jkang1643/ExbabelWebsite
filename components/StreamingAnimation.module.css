@@ -48,6 +48,6 @@
     to { opacity: 0; transform: scale(1.6); }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 1023px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
     .signal, .bar, .metric, .enter, .speaker { animation: none; }
 }

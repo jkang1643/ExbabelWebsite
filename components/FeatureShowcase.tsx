@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, Check, Captions, Mic, Volume2 } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import useDesktopMotion from "./useDesktopMotion";
+import { motion } from "framer-motion";
 import Script from "next/script";
 
 import StreamingAnimation from "./StreamingAnimation";
@@ -151,17 +152,8 @@ export default function FeatureShowcase() {
   const act = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [index, setIndex] = useState(0);
-  const [fits, setFits] = useState(false);
-  const reduced = useReducedMotion();
-  const pinned = ready && fits && !reduced;
-
-  useEffect(() => {
-    const mq = matchMedia("(min-height: 720px) and (min-width: 360px), (min-width: 900px) and (min-height: 620px)");
-    const update = () => setFits(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
+  const desktop = useDesktopMotion();
+  const pinned = desktop && ready;
 
   useEffect(() => {
     const el = act.current;
@@ -188,7 +180,7 @@ export default function FeatureShowcase() {
   }
 
   return <section ref={root} className={s.showcase} data-section="feature-showcase" aria-label="Exbabel capabilities">
-    <Script src="/vendor/scrollcraft/scrollcraft.js" onReady={() => setReady(true)} onLoad={() => setReady(true)}/>
+    {desktop && <Script src="/vendor/scrollcraft/scrollcraft.js" onReady={() => setReady(true)} onLoad={() => setReady(true)}/>}
     <div key={String(pinned)} ref={act} data-sc-act={pinned ? "pin" : undefined} data-sc-span="4.5">
       <div className={s.stage} data-sc-stage={pinned || undefined}>
         <h2>Speak naturally. <span>Reach everyone.</span></h2>

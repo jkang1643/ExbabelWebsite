@@ -1,5 +1,6 @@
 "use client";
 
+import useDesktopMotion from "./useDesktopMotion";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { Headphones, Languages, Mic, QrCode } from "lucide-react";
@@ -39,14 +40,14 @@ const wire = wirePath(100, 400);
 
 export default function HowItWorksGraphic() {
   const root = useRef<HTMLOListElement>(null);
+  const desktop = useDesktopMotion();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const list = root.current;
     const runtime = window.ScrollCraft;
-    if (!ready || !list || !runtime) return;
-    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-    let engine: ReturnType<Runtime["mount"]> | undefined;
+    if (!desktop || !ready || !list || !runtime) return;
+    const engine = runtime.mount(list);
     const rows = Array.from(list.querySelectorAll<HTMLElement>("[data-sc-act]"));
     function measure() {
       // Convert viewport entry/exit progress to distance through each row.
@@ -62,40 +63,30 @@ export default function HowItWorksGraphic() {
         const d = wirePath(width, height);
         svg.querySelectorAll("path").forEach(path => path.setAttribute("d", d));
       }
-      engine?.layout();
+      engine.layout();
     }
-    function toggle() {
-      engine?.destroy();
-      engine = undefined;
-      if (motion.matches && list && runtime) {
-        engine = runtime.mount(list);
-        measure();
-      }
-    }
-    toggle();
+    measure();
     const resize = new ResizeObserver(measure);
     resize.observe(document.body);
     rows.forEach(row => resize.observe(row));
     window.addEventListener("resize", measure);
-    motion.addEventListener("change", toggle);
     return () => {
-      motion.removeEventListener("change", toggle);
       window.removeEventListener("resize", measure);
       resize.disconnect();
-      engine?.destroy();
+      engine.destroy();
     };
-  }, [ready]);
+  }, [desktop, ready]);
 
   return (
     <div className={s.tour}>
-      <Script src="/vendor/scrollcraft/scrollcraft.js" onLoad={() => setReady(!!window.ScrollCraft)} onReady={() => setReady(!!window.ScrollCraft)} />
+      {desktop && <Script src="/vendor/scrollcraft/scrollcraft.js" onLoad={() => setReady(!!window.ScrollCraft)} onReady={() => setReady(!!window.ScrollCraft)} />}
       <header className={s.heading}>
         <p>How it works</p>
         <h2 id="session-title">From speaker to listener</h2>
       </header>
       <ol className={s.flow} ref={root}>
         {steps.map(({ icon: Icon, title, text }, index) => (
-          <li className={s.row} key={title} data-sc-act="flow">
+          <li className={s.row} key={title} data-sc-act={desktop && ready ? "flow" : undefined}>
             <div className={s.copy}>
               <span>Step 0{index + 1}</span>
               <h3>{title}</h3>

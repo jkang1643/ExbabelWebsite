@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { useInView } from "react-intersection-observer";
+import useDesktopMotion from "./useDesktopMotion";
 
 // ── Types ─────────────────────────────────────────────────────────────────
 type SupportType = "voice" | "captions";
@@ -233,19 +233,16 @@ const FILTERS: { key: FilterType; label: string; icon: string; color: string }[]
 ];
 
 export default function InterfacePreview() {
+  const desktop = useDesktopMotion();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<FilterType>("all");
 
   useEffect(() => {
-    if (isModalOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
-    }
-    return () => {
-        document.body.style.overflow = 'auto';
-    };
+    if (!isModalOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
   }, [isModalOpen]);
 
   useEffect(() => {
@@ -286,8 +283,9 @@ export default function InterfacePreview() {
   };
 
   return (
-    <section className="section-pad bg-transparent relative overflow-hidden min-h-[850px] md:h-screen py-16 md:py-0 flex items-center justify-center">
+    <section className={desktop ? "section-pad bg-transparent relative overflow-hidden min-h-[850px] h-screen py-0 flex items-center justify-center" : "relative bg-slate-50 py-12"}>
       
+      {desktop && <>
       {/* CSS overrides for SVG Map and scroll animations */}
       <style dangerouslySetInnerHTML={{__html: `
         @keyframes scroll-up {
@@ -426,40 +424,41 @@ export default function InterfacePreview() {
           aria-hidden="true"
         />
       </motion.div>
+      </>}
 
       <div className="relative z-30 flex flex-col md:flex-row w-full max-w-[1400px] mx-auto px-6 md:px-12 h-auto md:h-full items-center">
         
         {/* Left Side: Central Content */}
-        <div className="w-full md:w-[60%] flex flex-col items-center md:items-start text-center md:text-left md:pr-16">
+        <div className={desktop ? "w-[60%] flex flex-col items-start text-left pr-16" : "w-full text-center"}>
             <motion.div 
               variants={containerVariants}
-              initial="hidden"
-              whileInView="visible" viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+              initial={desktop ? "hidden" : false}
+              whileInView={desktop ? "visible" : undefined} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
               className="flex flex-col items-center md:items-start w-full"
             >
-              <motion.div variants={itemVariants} className="relative mb-8">
+              {desktop && <motion.div variants={itemVariants} className="relative mb-8">
                   <div className="w-20 h-20 bg-[#0B1220] rounded-full flex items-center justify-center text-white text-xl font-bold shadow-[0_0_40px_rgba(11,18,32,0.2)] relative z-10">
                       EN
                   </div>
                   {/* Pulsing rings */}
                   <div className="absolute inset-0 border-2 border-[#0B1220] rounded-full animate-ping opacity-20" style={{ animationDuration: '3s' }}></div>
                   <div className="absolute inset-[-10px] border border-[#0B1220] rounded-full animate-ping opacity-10" style={{ animationDuration: '3s', animationDelay: '1s' }}></div>
-              </motion.div>
+              </motion.div>}
               
               <motion.h2 variants={itemVariants} className="homepage-section-title text-4xl md:text-6xl font-bold text-[#0B1220] tracking-tight mb-6 max-w-lg">
                   One message.<br/>Every language.
               </motion.h2>
-              <motion.p variants={itemVariants} className="text-xl text-gray-600 mb-10 max-w-lg leading-relaxed">
+              <motion.p variants={itemVariants} className="text-base lg:text-xl text-gray-600 mb-6 lg:mb-10 max-w-lg leading-relaxed">
                   Exbabel delivers translated audio in 90 languages and live captions in 200 languages.
               </motion.p>
 
               <motion.button 
                 variants={itemVariants}
                 onClick={() => setIsModalOpen(true)}
-                className="group relative px-8 py-4 bg-white/70 md:backdrop-blur-md border border-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden pointer-events-auto"
+                className="group relative px-4 sm:px-8 py-4 bg-white/70 md:backdrop-blur-md border border-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden pointer-events-auto"
               >
                   <div className="absolute inset-0 bg-gradient-to-r from-[#FFD6E5]/40 via-[#EAD6FF]/40 to-[#D6F5FF]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <span className="relative z-10 text-[#0B1220] font-semibold text-lg flex items-center gap-2">
+                  <span className="relative z-10 text-[#0B1220] font-semibold text-base sm:text-lg flex items-center gap-2">
                       Explore language options
                       <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                   </span>
@@ -467,7 +466,7 @@ export default function InterfacePreview() {
             </motion.div>
         </div>
 
-        <motion.div 
+        {desktop && <motion.div
           initial={{ x: 40 }}
           whileInView={{ x: 0 }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
           transition={{ duration: 0.56, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
@@ -510,7 +509,7 @@ export default function InterfacePreview() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </motion.div>}
       </div>
 
       {/* Fullscreen Overlay / Modal */}
@@ -520,16 +519,17 @@ export default function InterfacePreview() {
             initial={{ scale: 1.02 }}
             animate={{ scale: 1 }}
             exit={{ scale: 1.02 }}
-            transition={{ duration: 0.4, ease: "easeInOut" }}
-            className="fixed inset-0 z-[100] bg-[#100924]/95 md:backdrop-blur-2xl flex flex-col pt-16 px-6 sm:px-12 pb-12 overflow-hidden pointer-events-auto"
+            transition={{ duration: desktop ? 0.4 : 0, ease: "easeInOut" }}
+            className="fixed inset-0 z-[100] bg-[#100924]/95 md:backdrop-blur-2xl flex flex-col py-5 sm:pt-16 px-4 sm:px-12 sm:pb-12 overflow-y-auto overscroll-contain pointer-events-auto"
           >
-            <div className="max-w-7xl w-full mx-auto flex-1 flex flex-col h-full">
+            <div className="max-w-7xl w-full mx-auto flex-1 flex flex-col sm:h-full">
                 <div className="flex justify-between items-center mb-6 shrink-0">
                     <div>
                         <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-[0.015em] mb-2" style={{ fontFamily: "var(--font-sora), sans-serif" }}>Language examples</h2>
                         <p className="text-gray-400">Explore examples from 90 voice languages and 200 caption languages.</p>
                     </div>
                     <button 
+                      aria-label="Close language examples"
                       onClick={() => setIsModalOpen(false)}
                       className="p-3 bg-white/10 rounded-full hover:bg-white/20 transition-colors text-white border border-white/10 cursor-pointer"
                     >
@@ -568,7 +568,7 @@ export default function InterfacePreview() {
                 </div>
 
                 {/* Languages Grid */}
-                <div className="flex-1 overflow-y-auto pr-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 content-start pb-12 custom-scrollbar">
+                <div className="sm:flex-1 sm:overflow-y-auto sm:pr-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 content-start pb-12 custom-scrollbar">
                     <style dangerouslySetInnerHTML={{__html: `
                       .custom-scrollbar::-webkit-scrollbar { width: 8px; }
                       .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 4px; }

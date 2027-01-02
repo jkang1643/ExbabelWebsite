@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState, useRef, useCallback } from "react";
+import useDesktopMotion from "./useDesktopMotion";
+import { motion } from "framer-motion";
 
 /* ═══════════════════════════════════════════════
  * TRANSITION HELPER
@@ -394,58 +395,45 @@ const BENEFITS: BenefitCard[] = [
 /* ═══════════════════════════════════════════════
  * BENTO CARD
  * ═══════════════════════════════════════════════ */
-function BentoCard({ card, index }: { card: BenefitCard; index: number }) {
+function BentoCard({ card, index, desktop }: { card: BenefitCard; index: number; desktop: boolean }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [mouse, setMouse] = useState({ x: 0, y: 0, w: 1, h: 1 });
   const [isHovered, setIsHovered] = useState(false);
-  const [canHover, setCanHover] = useState(false);
-  const prefersReduced = useReducedMotion();
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      // Enable 3D tilt and cursor spotlight if device supports hover
-      setCanHover(window.matchMedia("(hover: hover)").matches);
-    }
-  }, []);
-
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!cardRef.current || prefersReduced) return;
-      if (!canHover) setCanHover(true);
+      if (!cardRef.current || !desktop) return;
       const rect = cardRef.current.getBoundingClientRect();
       setMouse({ x: e.clientX - rect.left, y: e.clientY - rect.top, w: rect.width, h: rect.height });
     },
-    [prefersReduced, canHover]
+    [desktop]
   );
 
   const normX = mouse.w ? (mouse.x - mouse.w / 2) / (mouse.w / 2) : 0;
   const normY = mouse.h ? (mouse.y - mouse.h / 2) / (mouse.h / 2) : 0;
-  const tiltX = isHovered && !prefersReduced && canHover ? normY * -9 : 0;
-  const tiltY = isHovered && !prefersReduced && canHover ? normX * 9 : 0;
+  const tiltX = isHovered && desktop ? normY * -9 : 0;
+  const tiltY = isHovered && desktop ? normX * 9 : 0;
 
   return (
     <motion.div
-      initial={{ y: 14, scale: 0.975 }}
-      whileInView={{ y: 0, scale: 1 }}
+      initial={desktop ? { y: 14, scale: 0.975 } : false}
+      whileInView={desktop ? { y: 0, scale: 1 } : undefined}
       viewport={{ once: true, margin: "0px 0px -5% 0px" }}
       transition={{ delay: index * 0.1, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       className="h-full"
-      style={{ perspective: 1000 }}
+      style={desktop ? { perspective: 1000 } : undefined}
     >
       <div
         ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={() => setIsHovered(true)}
+        onMouseMove={desktop ? handleMouseMove : undefined}
+        onMouseEnter={desktop ? () => setIsHovered(true) : undefined}
         onMouseLeave={() => {
           setIsHovered(false);
           setMouse({ x: 0, y: 0, w: 1, h: 1 });
         }}
         className="relative rounded-2xl overflow-hidden cursor-default h-full"
-        style={{
-          transform: isHovered && !prefersReduced && canHover
+        style={desktop ? {
+          transform: isHovered
             ? `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translate3d(0,-8px,0) scale3d(1.03,1.03,1.03)`
-            : isHovered && !canHover
-            ? "translate3d(0,-4px,0) scale(1.02)"
             : "perspective(1000px) rotateX(0deg) rotateY(0deg) translate3d(0,0,0) scale3d(1,1,1)",
           transformStyle: "preserve-3d",
           transition: isHovered
@@ -458,10 +446,10 @@ function BentoCard({ card, index }: { card: BenefitCard; index: number }) {
           backgroundColor: isHovered ? "rgba(255,255,255,0.96)" : "rgba(255,255,255,0.65)",
           backdropFilter: "blur(12px)",
           WebkitBackdropFilter: "blur(12px)",
-        }}
+        } : { background: "white", border: "1px solid #e2e8f0" }}
       >
         {/* Ambient colored spotlight glow tracking cursor */}
-        {isHovered && !prefersReduced && canHover && (
+        {isHovered && desktop && (
           <div
             className="absolute inset-0 pointer-events-none z-0 transition-opacity duration-200"
             style={{
@@ -471,7 +459,7 @@ function BentoCard({ card, index }: { card: BenefitCard; index: number }) {
         )}
 
         {/* Specular light sheen on top of card following cursor */}
-        {isHovered && !prefersReduced && canHover && (
+        {isHovered && desktop && (
           <div
             className="absolute inset-0 pointer-events-none z-20 rounded-2xl transition-opacity duration-200"
             style={{
@@ -484,7 +472,7 @@ function BentoCard({ card, index }: { card: BenefitCard; index: number }) {
         <div className="relative z-10">
           {/* Graphic panel */}
           <div className="rounded-xl bg-gradient-to-b from-slate-50/80 to-slate-100/40 border border-slate-100 mx-1.5 mt-1.5 p-4 overflow-hidden h-[180px]">
-            {card.icon(isHovered)}
+            {card.icon(!desktop || isHovered)}
           </div>
 
           {/* Text */}
@@ -507,9 +495,10 @@ function BentoCard({ card, index }: { card: BenefitCard; index: number }) {
  * MAIN
  * ----------------------------------------------- */
 export default function WhyChurchesChoose() {
+  const desktop = useDesktopMotion();
   return (
-    <section id="why-churches-choose" className="relative py-24 md:py-32 overflow-hidden">
-      <style>{`@keyframes bentoTyping { 0%,100% { .3; transform: translateY(0); } 50% { .8; transform: translateY(-2px); } }`}</style>
+    <section id="why-churches-choose" className="relative py-14 lg:py-32 overflow-hidden" data-static={!desktop}>
+      <style>{`@keyframes bentoTyping { 0%,100% { opacity: .3; transform: translateY(0); } 50% { opacity: .8; transform: translateY(-2px); } }`}</style>
 
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-section-soft opacity-40" />
@@ -518,9 +507,9 @@ export default function WhyChurchesChoose() {
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8">
-        <motion.div className="text-center mb-14 md:mb-16"
-          initial={{ y: 24, }}
-          whileInView={{ y: 0, }} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+        <motion.div className="text-center mb-8 lg:mb-16"
+          initial={desktop ? { y: 24 } : false}
+          whileInView={desktop ? { y: 0 } : undefined} viewport={{ once: true, margin: "0px 0px -5% 0px" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
           <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-primary/8 border border-primary/15 text-primary text-[11px] font-bold tracking-[0.18em] uppercase mb-7">
             For Churches & Ministries
@@ -538,7 +527,7 @@ export default function WhyChurchesChoose() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {BENEFITS.map((card, i) => (
             <div key={card.title}>
-              <BentoCard card={card} index={i} />
+              <BentoCard card={card} index={i} desktop={desktop} />
             </div>
           ))}
         </div>

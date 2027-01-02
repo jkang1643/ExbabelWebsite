@@ -12,7 +12,7 @@ This review groups the 43 page templates by visitor task. Shared templates cover
 | /solutions/church-translation | The sound desk, host, welcome team and listener steps change the sticky preview as the reader moves between responsibilities. The buttons still work. /solutions/churches redirects here. |
 | /solutions/business and /solutions/events | The hero photo reframes around the phone. Workflow markers arrive in order. The event version also sequences the microphone, session and guest device. |
 | /events and /products/events | Both routes use the same page. Language names, audience benefits and preparation steps arrive in sequence. Leave the existing interactive event scene under visitor control. |
-| /live | The three stages of the live speech path lift into place in order on wide screens. Each card follows its own entrance on phones. |
+| /live | The three stages of the live speech path lift into place in order on wide screens. Phones show the full sequence without scroll effects. |
 | /impact | Country statistics arrive in sequence and voice samples lift into view. Voice playback remains visitor controlled. |
 | /unlimited-languages | The photo reframes and the billing models arrive side by side. Scrolling never changes the cost calculator. |
 | /pricing | The plan artwork unfolds. Prices, features and checkout buttons stay in place so visitors can compare plans. |
@@ -39,6 +39,6 @@ The generator, generator-image, kaleidoscope and preview-graphic routes keep the
 
 ## Implementation
 
-The homepage uses four Scroll Craft flow acts. The viewport and row heights convert each act’s progress to a position along the signal path. On phones the line runs down the left margin. The feature section uses a pinned act with a shared progress track on desktop and mobile. Short screens and reduced motion use a reading list. The runtime and MIT notice are in public/vendor/scrollcraft.
+The homepage uses four Scroll Craft flow acts. The viewport and row heights convert each act’s progress to a position along the signal path. On desktop the feature section uses a pinned act with a shared progress track. Phones, touchscreens, short screens and reduced-motion users get all four steps and five feature panels in document order. ScrollCraft only loads on screens at least 1024 × 620 with a fine pointer, hover support and no reduced-motion preference. The runtime and MIT notice are in public/vendor/scrollcraft.
 
 With reduced motion or a missing runtime the line is complete and all examples stay readable. Check forward and reverse scrolling, resizing and the handoff to Features.

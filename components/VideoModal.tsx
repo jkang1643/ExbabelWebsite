@@ -18,15 +18,13 @@ export default function VideoModal({ isOpen, onClose, videoSrc, title, descripti
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === "Escape") onClose();
         };
-        if (isOpen) {
-            document.addEventListener("keydown", handleKeyDown);
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "unset";
-        }
+        if (!isOpen) return;
+        const previous = document.body.style.overflow;
+        document.addEventListener("keydown", handleKeyDown);
+        document.body.style.overflow = "hidden";
         return () => {
             document.removeEventListener("keydown", handleKeyDown);
-            document.body.style.overflow = "unset";
+            document.body.style.overflow = previous;
         };
     }, [isOpen, onClose]);
 
