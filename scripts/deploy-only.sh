@@ -64,7 +64,7 @@ if [ ! -d "out/videos" ] || [ -z "$(ls -A out/videos)" ]; then
 fi
 
 # Check for new FeatureShowcase section
-if ! grep -q "What sets Exbabel apart" out/index.html; then
+if ! grep -Fq 'data-section="feature-showcase"' out/index.html; then
     echo -e "${RED}❌ Verification failed - New FeatureShowcase section not found in index.html!${NC}"
     echo "This build is stale. Aborting deployment."
     exit 1

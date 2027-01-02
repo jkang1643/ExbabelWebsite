@@ -76,7 +76,7 @@ if [ ! -d "out/videos" ] || [ -z "$(ls -A out/videos)" ]; then
 fi
 
 # Check for FeatureShowcase section
-if ! grep -q "FeatureShowcase" out/index.html; then
+if ! grep -Fq 'data-section="feature-showcase"' out/index.html; then
     echo -e "${RED}❌ Verification failed - FeatureShowcase section not found in index.html!${NC}"
     echo "Is your code saved? Aborting deployment."
     exit 1

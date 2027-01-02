@@ -187,7 +187,7 @@ export default function FeatureShowcase() {
     window.scrollTo({top:top + travel * ((i + .5) / panels.length), behavior:"instant"});
   }
 
-  return <section ref={root} className={s.showcase} aria-label="Exbabel capabilities">
+  return <section ref={root} className={s.showcase} data-section="feature-showcase" aria-label="Exbabel capabilities">
     <Script src="/vendor/scrollcraft/scrollcraft.js" onReady={() => setReady(true)} onLoad={() => setReady(true)}/>
     <div key={String(pinned)} ref={act} data-sc-act={pinned ? "pin" : undefined} data-sc-span="4.5">
       <div className={s.stage} data-sc-stage={pinned || undefined}>
